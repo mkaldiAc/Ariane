@@ -68,3 +68,7 @@ Le détail des arbitrages est conservé dans `humain/decisions/journal-arbitrage
 ## Conservation des attributs au fil des versions
 
 Le retrait d'un objet n'efface aucune observation historique. Les observations de l'objet sont exclues de la projection CURRENT lorsque l'objet est absent de la dernière STR, puis redeviennent éligibles en cas de réintégration sous son `object_id` historique. Aucune CAPTURE ancienne n'est modifiée ; une réintégration recherche les observations conservées dans **toutes** les CAPTURE.
+
+## Couverture de la connaissance
+
+Les 278 attributs canoniques restent la granularité de captation et de stockage. La V2 utilise une grille de 159 groupes de connaissance, répartis en 11 domaines, distincte du catalogue de captation. Voir [groupes-connaissance.md](groupes-connaissance.md) pour les états, conditions et indicateurs. Le taux d'attributs distincts captés est désormais nommé « mobilisation du référentiel ». Aucune inférence automatique de non-applicabilité d'un attribut ne découle d'une observation sur une variante.

@@ -37,3 +37,7 @@ Ce document conserve la mémoire des principaux arbitrages métier réalisés lo
 - Plusieurs observations contradictoires pour le même objet et attribut sont conservées simultanément.
 - L'IA ne choisit jamais la valeur faisant foi.
 - La validation humaine est réalisée ultérieurement en base de données, en dehors du protocole IA.
+
+## Arbitrage : interprétation distincte de la captation — décembre 2026
+
+Le regroupement analytique couvre les 278 identifiants canoniques existants, une fois chacun, en 159 groupes et 11 domaines. Le catalogue de captation reste intact. Deux indicateurs principaux : mobilisation du référentiel et couverture de la connaissance par couple groupe-objet. Les états documenté, partiel, inconnu, absence établie, hors périmètre démontré et divergences à examiner sont distincts. Aucune présomption de complétude applicable, aucune exclusion automatique entre systèmes techniques coexistants. Les groupes abordés et les questions abordées constituent des diagnostics de présence d'information, pas une preuve d'exhaustivité. Les règles plus fines de desserte entre niveaux ou de nomenclature devront être arbitrées avant extension. Voir [la méthode](../referentiel/groupes-connaissance.md).

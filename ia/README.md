@@ -182,3 +182,7 @@ Un retrait validé sort l'objet de CURRENT sans effacer les CAPTURE et STR histo
 ## Arbitrage des propositions
 
 Le suivi humain des propositions documentaires est consolidé dans current/propositions_structure.json, indépendamment de la CAPTURE immuable. ARBITRER_PROPOSITIONS est une action humaine explicite d'exclusion ou de réouverture, sans nouvelle STR. Le contrat de stockage, la règle 08 et les schémas dédiés en définissent le périmètre. VALIDER_STRUCTURE reste le seul mécanisme d'évolution structurelle.
+
+## Ressource d'interprétation de la connaissance (hors captation)
+
+Le catalogue `referentiel/groupes-connaissance.yaml`, déclaré dans `analytical_resources` du manifeste, décrit 159 groupes et 11 domaines couvrant exactement les 278 attributs canoniques. Il relève de la restitution analytique, et non des ressources normatives nécessaires à l'exécution d'une captation. La version du protocole et les schémas de CAPTURE/CURRENT restent inchangés. Aucun regroupement ne rend un attribut obligatoire, ne change son rattachement ou son unité, ne permet d'ignorer une preuve, ni de déduire une absence du silence documentaire. Les états et indicateurs sont calculés dans la V2 en lecture seule ; ils ne sont ni des observations, ni des validations métier.

@@ -1,0 +1,2352 @@
+{
+  "version": "1.0",
+  "purpose": "Interprétation documentaire en restitution uniquement ; ne modifie pas les règles de captation",
+  "canonical_attribute_count": 278,
+  "group_count": 159,
+  "domains": [
+    {
+      "id": "01",
+      "label": "Identification et localisation"
+    },
+    {
+      "id": "02",
+      "label": "Foncier et juridique"
+    },
+    {
+      "id": "03",
+      "label": "Opération et jalons"
+    },
+    {
+      "id": "04",
+      "label": "Intervenants et assurances"
+    },
+    {
+      "id": "05",
+      "label": "Réglementation et risques"
+    },
+    {
+      "id": "06",
+      "label": "Surfaces et usages"
+    },
+    {
+      "id": "07",
+      "label": "Enveloppe et protections"
+    },
+    {
+      "id": "08",
+      "label": "Chauffage, ECS, ventilation"
+    },
+    {
+      "id": "09",
+      "label": "Eau, gaz et électricité"
+    },
+    {
+      "id": "10",
+      "label": "Accès, sécurité, équipements"
+    },
+    {
+      "id": "11",
+      "label": "Espaces extérieurs"
+    }
+  ],
+  "groups": [
+    {
+      "id": "ID_PRG",
+      "domain": "01",
+      "label": "Identité du programme",
+      "kind": "COMPLEMENTAIRE",
+      "attributes": [
+        "code_court_programme",
+        "nom_commercial"
+      ],
+      "object_types": [
+        "PRG"
+      ],
+      "rule": "Les dimensions sont complémentaires ; aucune substitution implicite. Les champs du type d’objet sont distingués."
+    },
+    {
+      "id": "ID_SOURCE",
+      "domain": "01",
+      "label": "Repérage documentaire",
+      "kind": "SIMPLE",
+      "attributes": [
+        "repere_source"
+      ],
+      "object_types": [
+        "AJE",
+        "BAT",
+        "CAG",
+        "CAV",
+        "CEX",
+        "CIR",
+        "DEP",
+        "EXP",
+        "EXT",
+        "FON",
+        "HAL",
+        "LOC",
+        "LOG",
+        "LPO",
+        "LTE",
+        "LVE",
+        "PAR",
+        "PIE",
+        "PRG",
+        "PST",
+        "RES",
+        "VEG",
+        "ZSE",
+        "ZSI"
+      ],
+      "rule": "Une valeur recevable documente la question ; le silence reste inconnu. Indicateur de traçabilité, pas d’inventaire technique ; contribution affichée séparément."
+    },
+    {
+      "id": "ID_GEST",
+      "domain": "01",
+      "label": "Rattachement de gestion",
+      "kind": "COMPLEMENTAIRE",
+      "attributes": [
+        "agence_ho_rattachement",
+        "numero_pot_ikos"
+      ],
+      "object_types": [
+        "RES"
+      ],
+      "rule": "Les dimensions sont complémentaires ; aucune substitution implicite. Les champs du type d’objet sont distingués."
+    },
+    {
+      "id": "ID_GEO",
+      "domain": "01",
+      "label": "Géolocalisation du bâtiment",
+      "kind": "COMPLEMENTAIRE",
+      "attributes": [
+        "coordonnee_x_lambert93",
+        "coordonnee_y_lambert93"
+      ],
+      "object_types": [
+        "BAT"
+      ],
+      "rule": "Les dimensions sont complémentaires ; aucune substitution implicite. Les champs du type d’objet sont distingués."
+    },
+    {
+      "id": "ID_QUART",
+      "domain": "01",
+      "label": "Quartier",
+      "kind": "SIMPLE",
+      "attributes": [
+        "quartier_collectivite"
+      ],
+      "object_types": [
+        "RES"
+      ],
+      "rule": "Une valeur recevable documente la question ; le silence reste inconnu."
+    },
+    {
+      "id": "FON_AMEN",
+      "domain": "02",
+      "label": "Contexte et usages fonciers",
+      "kind": "COMPLEMENTAIRE",
+      "attributes": [
+        "activites_autorisees",
+        "contexte_amenagement"
+      ],
+      "object_types": [
+        "FON"
+      ],
+      "rule": "Les dimensions sont complémentaires ; aucune substitution implicite. Les champs du type d’objet sont distingués."
+    },
+    {
+      "id": "FON_REG",
+      "domain": "02",
+      "label": "Organisation foncière",
+      "kind": "SIMPLE",
+      "attributes": [
+        "regime_organisation_fonciere"
+      ],
+      "object_types": [
+        "FON"
+      ],
+      "rule": "Une valeur recevable documente la question ; le silence reste inconnu."
+    },
+    {
+      "id": "FON_SURF",
+      "domain": "02",
+      "label": "Superficie du foncier",
+      "kind": "SIMPLE",
+      "attributes": [
+        "superficie_foncier"
+      ],
+      "object_types": [
+        "FON"
+      ],
+      "rule": "Une valeur recevable documente la question ; le silence reste inconnu."
+    },
+    {
+      "id": "PAR_ID",
+      "domain": "02",
+      "label": "Identification cadastrale",
+      "kind": "COMPLEMENTAIRE",
+      "attributes": [
+        "reference_cadastrale",
+        "surface_parcelle"
+      ],
+      "object_types": [
+        "PAR"
+      ],
+      "rule": "Les dimensions sont complémentaires ; aucune substitution implicite. Les champs du type d’objet sont distingués."
+    },
+    {
+      "id": "PAR_ACTE",
+      "domain": "02",
+      "label": "Acquisition et publicité foncière",
+      "kind": "COMPLEMENTAIRE",
+      "attributes": [
+        "date_signature_acte",
+        "nom_notaire",
+        "reference_acte_acquisition",
+        "reference_publicite_fonciere"
+      ],
+      "object_types": [
+        "PAR"
+      ],
+      "rule": "Les dimensions sont complémentaires ; aucune substitution implicite. Les champs du type d’objet sont distingués."
+    },
+    {
+      "id": "PAR_BAIL",
+      "domain": "02",
+      "label": "Bail emphytéotique",
+      "kind": "CONDITIONNEL",
+      "attributes": [
+        "bail_emphyteotique",
+        "date_fin_bail_emphyteotique"
+      ],
+      "object_types": [
+        "PAR"
+      ],
+      "rule": "Les détails dépendent du contexte ; aucune non-applicabilité déduite du silence ou d’un autre système."
+    },
+    {
+      "id": "PAR_RETRO",
+      "domain": "02",
+      "label": "Rétrocession",
+      "kind": "SIMPLE",
+      "attributes": [
+        "retrocession_prevue_apres_livraison"
+      ],
+      "object_types": [
+        "PAR"
+      ],
+      "rule": "Une valeur recevable documente la question ; le silence reste inconnu."
+    },
+    {
+      "id": "PAR_EDDV",
+      "domain": "02",
+      "label": "Division en volumes",
+      "kind": "SIMPLE",
+      "attributes": [
+        "presence_eddv"
+      ],
+      "object_types": [
+        "PAR"
+      ],
+      "rule": "Une valeur recevable documente la question ; le silence reste inconnu."
+    },
+    {
+      "id": "COP_REG",
+      "domain": "02",
+      "label": "Régime de copropriété",
+      "kind": "SIMPLE",
+      "attributes": [
+        "regime_copropriete"
+      ],
+      "object_types": [
+        "RES"
+      ],
+      "rule": "Une valeur recevable documente la question ; le silence reste inconnu."
+    },
+    {
+      "id": "COP_SYND",
+      "domain": "02",
+      "label": "Syndic principal",
+      "kind": "CONDITIONNEL",
+      "attributes": [
+        "nom_syndic_principal",
+        "siret_syndic_principal"
+      ],
+      "object_types": [
+        "RES"
+      ],
+      "rule": "Les détails dépendent du contexte ; aucune non-applicabilité déduite du silence ou d’un autre système."
+    },
+    {
+      "id": "COP_AUT",
+      "domain": "02",
+      "label": "Autonomie juridique / syndicat secondaire",
+      "kind": "COMPLEMENTAIRE",
+      "attributes": [
+        "presence_clause_autonomie_juridique",
+        "presence_syndicat_secondaire"
+      ],
+      "object_types": [
+        "BAT"
+      ],
+      "rule": "Les dimensions sont complémentaires ; aucune substitution implicite. Les champs du type d’objet sont distingués."
+    },
+    {
+      "id": "COP_LOT",
+      "domain": "02",
+      "label": "Lot EDD",
+      "kind": "CONDITIONNEL",
+      "attributes": [
+        "numero_lot_edd"
+      ],
+      "object_types": [
+        "CAV",
+        "DEP",
+        "LOC",
+        "LOG",
+        "PST"
+      ],
+      "rule": "Les détails dépendent du contexte ; aucune non-applicabilité déduite du silence ou d’un autre système."
+    },
+    {
+      "id": "COP_TANT",
+      "domain": "02",
+      "label": "Tantièmes de charges générales",
+      "kind": "COMPLEMENTAIRE",
+      "attributes": [
+        "base_tantiemes_charges_generales",
+        "tantieme_charges_generales"
+      ],
+      "object_types": [
+        "CAV",
+        "DEP",
+        "LOC",
+        "LOG",
+        "PST"
+      ],
+      "rule": "Les dimensions sont complémentaires ; aucune substitution implicite. Les champs du type d’objet sont distingués."
+    },
+    {
+      "id": "OP_ACQ",
+      "domain": "03",
+      "label": "Mode de réalisation/acquisition et vendeurs",
+      "kind": "CONDITIONNEL",
+      "attributes": [
+        "mode_acquisition_operation",
+        "vendeurs_operation"
+      ],
+      "object_types": [
+        "PRG"
+      ],
+      "rule": "Les détails dépendent du contexte ; aucune non-applicabilité déduite du silence ou d’un autre système."
+    },
+    {
+      "id": "OP_PC",
+      "domain": "03",
+      "label": "Permis initial",
+      "kind": "COMPLEMENTAIRE",
+      "attributes": [
+        "date_depot_pc_initial",
+        "date_obtention_pc_initial",
+        "numero_pc_initial"
+      ],
+      "object_types": [
+        "PRG"
+      ],
+      "rule": "Les dimensions sont complémentaires ; aucune substitution implicite. Les champs du type d’objet sont distingués."
+    },
+    {
+      "id": "OP_PCM",
+      "domain": "03",
+      "label": "Permis modificatif",
+      "kind": "CONDITIONNEL",
+      "attributes": [
+        "date_depot_pc_modificatif",
+        "date_obtention_pc_modificatif",
+        "numero_pc_modificatif"
+      ],
+      "object_types": [
+        "PRG"
+      ],
+      "rule": "Les détails dépendent du contexte ; aucune non-applicabilité déduite du silence ou d’un autre système."
+    },
+    {
+      "id": "OP_TRANS",
+      "domain": "03",
+      "label": "Transfert de permis",
+      "kind": "CONDITIONNEL",
+      "attributes": [
+        "date_transfert_permis"
+      ],
+      "object_types": [
+        "PRG"
+      ],
+      "rule": "Les détails dépendent du contexte ; aucune non-applicabilité déduite du silence ou d’un autre système."
+    },
+    {
+      "id": "OP_DROC",
+      "domain": "03",
+      "label": "Ouverture du chantier",
+      "kind": "SIMPLE",
+      "attributes": [
+        "date_droc"
+      ],
+      "object_types": [
+        "PRG"
+      ],
+      "rule": "Une valeur recevable documente la question ; le silence reste inconnu."
+    },
+    {
+      "id": "OP_DAACT",
+      "domain": "03",
+      "label": "Achèvement / non-contestation",
+      "kind": "COMPLEMENTAIRE",
+      "attributes": [
+        "daact_non_contestation",
+        "date_daact"
+      ],
+      "object_types": [
+        "PRG"
+      ],
+      "rule": "Les dimensions sont complémentaires ; aucune substitution implicite. Les champs du type d’objet sont distingués."
+    },
+    {
+      "id": "OP_RECEPT",
+      "domain": "03",
+      "label": "Réception et réserves",
+      "kind": "CONDITIONNEL",
+      "attributes": [
+        "date_levee_reserves",
+        "date_reception_travaux"
+      ],
+      "object_types": [
+        "BAT"
+      ],
+      "rule": "Les détails dépendent du contexte ; aucune non-applicabilité déduite du silence ou d’un autre système."
+    },
+    {
+      "id": "OP_GEST",
+      "domain": "03",
+      "label": "Transfert en gestion",
+      "kind": "SIMPLE",
+      "attributes": [
+        "date_transfert_gestion"
+      ],
+      "object_types": [
+        "RES"
+      ],
+      "rule": "Une valeur recevable documente la question ; le silence reste inconnu."
+    },
+    {
+      "id": "OP_AGR",
+      "domain": "03",
+      "label": "Agrément",
+      "kind": "COMPLEMENTAIRE",
+      "attributes": [
+        "date_obtention_agrement",
+        "numero_agrement_sisal"
+      ],
+      "object_types": [
+        "PRG"
+      ],
+      "rule": "Les dimensions sont complémentaires ; aucune substitution implicite. Les champs du type d’objet sont distingués."
+    },
+    {
+      "id": "OP_AL",
+      "domain": "03",
+      "label": "Action Logement",
+      "kind": "CONDITIONNEL",
+      "attributes": [
+        "financement_action_logement",
+        "nombre_logements_reserves_action_logement"
+      ],
+      "object_types": [
+        "PRG"
+      ],
+      "rule": "Les détails dépendent du contexte ; aucune non-applicabilité déduite du silence ou d’un autre système.",
+      "absence_evidence": {
+        "attribute_id": "financement_action_logement",
+        "value": false
+      }
+    },
+    {
+      "id": "OP_FIN",
+      "domain": "03",
+      "label": "Financement du logement",
+      "kind": "SIMPLE",
+      "attributes": [
+        "mode_financement"
+      ],
+      "object_types": [
+        "LOG"
+      ],
+      "rule": "Une valeur recevable documente la question ; le silence reste inconnu."
+    },
+    {
+      "id": "INT_MOA",
+      "domain": "04",
+      "label": "Maîtrise d'ouvrage",
+      "kind": "SIMPLE",
+      "attributes": [
+        "maitrise_ouvrage"
+      ],
+      "object_types": [
+        "PRG"
+      ],
+      "rule": "Une valeur recevable documente la question ; le silence reste inconnu."
+    },
+    {
+      "id": "INT_GEO",
+      "domain": "04",
+      "label": "Géomètre",
+      "kind": "SIMPLE",
+      "attributes": [
+        "geometre"
+      ],
+      "object_types": [
+        "FON"
+      ],
+      "rule": "Une valeur recevable documente la question ; le silence reste inconnu."
+    },
+    {
+      "id": "INT_SPS",
+      "domain": "04",
+      "label": "Coordination SPS",
+      "kind": "SIMPLE",
+      "attributes": [
+        "sps"
+      ],
+      "object_types": [
+        "PRG"
+      ],
+      "rule": "Une valeur recevable documente la question ; le silence reste inconnu."
+    },
+    {
+      "id": "INT_ARCH",
+      "domain": "04",
+      "label": "Architecte de conception",
+      "kind": "CONDITIONNEL",
+      "attributes": [
+        "architecte_conception",
+        "assurance_architecte_conception"
+      ],
+      "object_types": [
+        "PRG"
+      ],
+      "rule": "Les détails dépendent du contexte ; aucune non-applicabilité déduite du silence ou d’un autre système."
+    },
+    {
+      "id": "INT_BET_FLUIDES",
+      "domain": "04",
+      "label": "BET fluides",
+      "kind": "CONDITIONNEL",
+      "attributes": [
+        "assurance_bet_fluides",
+        "bet_fluides"
+      ],
+      "object_types": [
+        "PRG"
+      ],
+      "rule": "Les détails dépendent du contexte ; aucune non-applicabilité déduite du silence ou d’un autre système."
+    },
+    {
+      "id": "INT_BET_STRUCTURE",
+      "domain": "04",
+      "label": "BET structure",
+      "kind": "CONDITIONNEL",
+      "attributes": [
+        "assurance_bet_structure",
+        "bet_structure"
+      ],
+      "object_types": [
+        "PRG"
+      ],
+      "rule": "Les détails dépendent du contexte ; aucune non-applicabilité déduite du silence ou d’un autre système."
+    },
+    {
+      "id": "INT_BET_THERMIQUE",
+      "domain": "04",
+      "label": "BET thermique",
+      "kind": "CONDITIONNEL",
+      "attributes": [
+        "assurance_bet_thermique",
+        "bet_thermique"
+      ],
+      "object_types": [
+        "PRG"
+      ],
+      "rule": "Les détails dépendent du contexte ; aucune non-applicabilité déduite du silence ou d’un autre système."
+    },
+    {
+      "id": "INT_CT",
+      "domain": "04",
+      "label": "Contrôle technique",
+      "kind": "CONDITIONNEL",
+      "attributes": [
+        "assurance_controleur_technique",
+        "controleur_technique"
+      ],
+      "object_types": [
+        "PRG"
+      ],
+      "rule": "Les détails dépendent du contexte ; aucune non-applicabilité déduite du silence ou d’un autre système."
+    },
+    {
+      "id": "INT_MAND",
+      "domain": "04",
+      "label": "Mandataire MOE",
+      "kind": "CONDITIONNEL",
+      "attributes": [
+        "mandataire_groupement_moe",
+        "nom_assureur_mandataire"
+      ],
+      "object_types": [
+        "PRG"
+      ],
+      "rule": "Les détails dépendent du contexte ; aucune non-applicabilité déduite du silence ou d’un autre système."
+    },
+    {
+      "id": "INT_MOEX",
+      "domain": "04",
+      "label": "Maîtrise d'œuvre d'exécution",
+      "kind": "CONDITIONNEL",
+      "attributes": [
+        "assurance_moex",
+        "moex",
+        "nom_assureur_moex"
+      ],
+      "object_types": [
+        "PRG"
+      ],
+      "rule": "Les détails dépendent du contexte ; aucune non-applicabilité déduite du silence ou d’un autre système."
+    },
+    {
+      "id": "ENT_ASCENSEUR",
+      "domain": "04",
+      "label": "Entreprise / assurance : ascenseur",
+      "kind": "CONDITIONNEL",
+      "attributes": [
+        "assurance_entreprise_ascenseur",
+        "entreprise_ascenseur"
+      ],
+      "object_types": [
+        "BAT"
+      ],
+      "rule": "Les détails dépendent du contexte ; aucune non-applicabilité déduite du silence ou d’un autre système."
+    },
+    {
+      "id": "ENT_CHARPENTE",
+      "domain": "04",
+      "label": "Entreprise / assurance : charpente",
+      "kind": "CONDITIONNEL",
+      "attributes": [
+        "assurance_entreprise_charpente",
+        "entreprise_charpente"
+      ],
+      "object_types": [
+        "BAT"
+      ],
+      "rule": "Les détails dépendent du contexte ; aucune non-applicabilité déduite du silence ou d’un autre système."
+    },
+    {
+      "id": "ENT_CLOISONS",
+      "domain": "04",
+      "label": "Entreprise / assurance : cloisons",
+      "kind": "CONDITIONNEL",
+      "attributes": [
+        "assurance_entreprise_cloisons",
+        "entreprise_cloisons"
+      ],
+      "object_types": [
+        "BAT"
+      ],
+      "rule": "Les détails dépendent du contexte ; aucune non-applicabilité déduite du silence ou d’un autre système."
+    },
+    {
+      "id": "ENT_COUVERTURE",
+      "domain": "04",
+      "label": "Entreprise / assurance : couverture",
+      "kind": "CONDITIONNEL",
+      "attributes": [
+        "assurance_entreprise_couverture",
+        "entreprise_couverture"
+      ],
+      "object_types": [
+        "BAT"
+      ],
+      "rule": "Les détails dépendent du contexte ; aucune non-applicabilité déduite du silence ou d’un autre système."
+    },
+    {
+      "id": "ENT_ELECTRICITE_CFA",
+      "domain": "04",
+      "label": "Entreprise / assurance : electricite cfa",
+      "kind": "CONDITIONNEL",
+      "attributes": [
+        "assurance_entreprise_electricite_cfa",
+        "entreprise_electricite_cfa"
+      ],
+      "object_types": [
+        "BAT"
+      ],
+      "rule": "Les détails dépendent du contexte ; aucune non-applicabilité déduite du silence ou d’un autre système."
+    },
+    {
+      "id": "ENT_ELECTRICITE_CFO",
+      "domain": "04",
+      "label": "Entreprise / assurance : electricite cfo",
+      "kind": "CONDITIONNEL",
+      "attributes": [
+        "assurance_entreprise_electricite_cfo",
+        "entreprise_electricite_cfo"
+      ],
+      "object_types": [
+        "BAT"
+      ],
+      "rule": "Les détails dépendent du contexte ; aucune non-applicabilité déduite du silence ou d’un autre système."
+    },
+    {
+      "id": "ENT_ESPACES_VERTS",
+      "domain": "04",
+      "label": "Entreprise / assurance : espaces verts",
+      "kind": "CONDITIONNEL",
+      "attributes": [
+        "assurance_entreprise_espaces_verts",
+        "entreprise_espaces_verts"
+      ],
+      "object_types": [
+        "BAT"
+      ],
+      "rule": "Les détails dépendent du contexte ; aucune non-applicabilité déduite du silence ou d’un autre système."
+    },
+    {
+      "id": "ENT_ETANCHEITE",
+      "domain": "04",
+      "label": "Entreprise / assurance : etancheite",
+      "kind": "CONDITIONNEL",
+      "attributes": [
+        "assurance_entreprise_etancheite",
+        "entreprise_etancheite"
+      ],
+      "object_types": [
+        "BAT"
+      ],
+      "rule": "Les détails dépendent du contexte ; aucune non-applicabilité déduite du silence ou d’un autre système."
+    },
+    {
+      "id": "ENT_GENERALE",
+      "domain": "04",
+      "label": "Entreprise / assurance : generale",
+      "kind": "CONDITIONNEL",
+      "attributes": [
+        "assurance_entreprise_generale",
+        "entreprise_generale"
+      ],
+      "object_types": [
+        "BAT"
+      ],
+      "rule": "Les détails dépendent du contexte ; aucune non-applicabilité déduite du silence ou d’un autre système."
+    },
+    {
+      "id": "ENT_GO",
+      "domain": "04",
+      "label": "Entreprise / assurance : go",
+      "kind": "CONDITIONNEL",
+      "attributes": [
+        "assurance_entreprise_go",
+        "entreprise_go"
+      ],
+      "object_types": [
+        "BAT"
+      ],
+      "rule": "Les détails dépendent du contexte ; aucune non-applicabilité déduite du silence ou d’un autre système."
+    },
+    {
+      "id": "ENT_MENUISERIES_EXTERIEURES",
+      "domain": "04",
+      "label": "Entreprise / assurance : menuiseries exterieures",
+      "kind": "CONDITIONNEL",
+      "attributes": [
+        "assurance_entreprise_menuiseries_exterieures",
+        "entreprise_menuiseries_exterieures"
+      ],
+      "object_types": [
+        "BAT"
+      ],
+      "rule": "Les détails dépendent du contexte ; aucune non-applicabilité déduite du silence ou d’un autre système."
+    },
+    {
+      "id": "ENT_MENUISERIES_INTERIEURES",
+      "domain": "04",
+      "label": "Entreprise / assurance : menuiseries interieures",
+      "kind": "CONDITIONNEL",
+      "attributes": [
+        "assurance_entreprise_menuiseries_interieures",
+        "entreprise_menuiseries_interieures"
+      ],
+      "object_types": [
+        "BAT"
+      ],
+      "rule": "Les détails dépendent du contexte ; aucune non-applicabilité déduite du silence ou d’un autre système."
+    },
+    {
+      "id": "ENT_PEINTURE",
+      "domain": "04",
+      "label": "Entreprise / assurance : peinture",
+      "kind": "CONDITIONNEL",
+      "attributes": [
+        "assurance_entreprise_peinture",
+        "entreprise_peinture"
+      ],
+      "object_types": [
+        "BAT"
+      ],
+      "rule": "Les détails dépendent du contexte ; aucune non-applicabilité déduite du silence ou d’un autre système."
+    },
+    {
+      "id": "ENT_PLOMBERIE",
+      "domain": "04",
+      "label": "Entreprise / assurance : plomberie",
+      "kind": "CONDITIONNEL",
+      "attributes": [
+        "assurance_entreprise_plomberie",
+        "entreprise_plomberie"
+      ],
+      "object_types": [
+        "BAT"
+      ],
+      "rule": "Les détails dépendent du contexte ; aucune non-applicabilité déduite du silence ou d’un autre système."
+    },
+    {
+      "id": "ENT_PORTE_AUTOMATIQUE",
+      "domain": "04",
+      "label": "Entreprise / assurance : porte automatique",
+      "kind": "CONDITIONNEL",
+      "attributes": [
+        "assurance_entreprise_porte_automatique",
+        "entreprise_porte_automatique"
+      ],
+      "object_types": [
+        "BAT"
+      ],
+      "rule": "Les détails dépendent du contexte ; aucune non-applicabilité déduite du silence ou d’un autre système."
+    },
+    {
+      "id": "ENT_RAVALEMENT",
+      "domain": "04",
+      "label": "Entreprise / assurance : ravalement",
+      "kind": "CONDITIONNEL",
+      "attributes": [
+        "assurance_entreprise_ravalement",
+        "entreprise_ravalement"
+      ],
+      "object_types": [
+        "BAT"
+      ],
+      "rule": "Les détails dépendent du contexte ; aucune non-applicabilité déduite du silence ou d’un autre système."
+    },
+    {
+      "id": "ENT_REVETEMENT_SOL_FAIENCE",
+      "domain": "04",
+      "label": "Entreprise / assurance : revetement sol faience",
+      "kind": "CONDITIONNEL",
+      "attributes": [
+        "assurance_entreprise_revetement_sol_faience",
+        "entreprise_revetement_sol_faience"
+      ],
+      "object_types": [
+        "BAT"
+      ],
+      "rule": "Les détails dépendent du contexte ; aucune non-applicabilité déduite du silence ou d’un autre système."
+    },
+    {
+      "id": "ENT_SERRURERIE",
+      "domain": "04",
+      "label": "Entreprise / assurance : serrurerie",
+      "kind": "CONDITIONNEL",
+      "attributes": [
+        "assurance_entreprise_serrurerie",
+        "entreprise_serrurerie"
+      ],
+      "object_types": [
+        "BAT"
+      ],
+      "rule": "Les détails dépendent du contexte ; aucune non-applicabilité déduite du silence ou d’un autre système."
+    },
+    {
+      "id": "ENT_TERRASSEMENT",
+      "domain": "04",
+      "label": "Entreprise / assurance : terrassement",
+      "kind": "CONDITIONNEL",
+      "attributes": [
+        "assurance_entreprise_terrassement",
+        "entreprise_terrassement"
+      ],
+      "object_types": [
+        "BAT"
+      ],
+      "rule": "Les détails dépendent du contexte ; aucune non-applicabilité déduite du silence ou d’un autre système."
+    },
+    {
+      "id": "ENT_VRD",
+      "domain": "04",
+      "label": "Entreprise / assurance : vrd",
+      "kind": "CONDITIONNEL",
+      "attributes": [
+        "assurance_entreprise_vrd",
+        "entreprise_vrd"
+      ],
+      "object_types": [
+        "BAT"
+      ],
+      "rule": "Les détails dépendent du contexte ; aucune non-applicabilité déduite du silence ou d’un autre système."
+    },
+    {
+      "id": "ASS_CNR",
+      "domain": "04",
+      "label": "Assureur CNR",
+      "kind": "CONDITIONNEL",
+      "attributes": [
+        "assureur_cnr"
+      ],
+      "object_types": [
+        "PRG"
+      ],
+      "rule": "Les détails dépendent du contexte ; aucune non-applicabilité déduite du silence ou d’un autre système."
+    },
+    {
+      "id": "ASS_DAB",
+      "domain": "04",
+      "label": "Assureur DAB",
+      "kind": "CONDITIONNEL",
+      "attributes": [
+        "assureur_dab"
+      ],
+      "object_types": [
+        "PRG"
+      ],
+      "rule": "Les détails dépendent du contexte ; aucune non-applicabilité déduite du silence ou d’un autre système."
+    },
+    {
+      "id": "ASS_DO",
+      "domain": "04",
+      "label": "Assureur DO",
+      "kind": "CONDITIONNEL",
+      "attributes": [
+        "assureur_do"
+      ],
+      "object_types": [
+        "PRG"
+      ],
+      "rule": "Les détails dépendent du contexte ; aucune non-applicabilité déduite du silence ou d’un autre système."
+    },
+    {
+      "id": "ASS_PNO",
+      "domain": "04",
+      "label": "Assureur PNO",
+      "kind": "CONDITIONNEL",
+      "attributes": [
+        "assureur_pno"
+      ],
+      "object_types": [
+        "PRG"
+      ],
+      "rule": "Les détails dépendent du contexte ; aucune non-applicabilité déduite du silence ou d’un autre système."
+    },
+    {
+      "id": "ASS_TRC",
+      "domain": "04",
+      "label": "Assureur TRC",
+      "kind": "CONDITIONNEL",
+      "attributes": [
+        "assureur_trc"
+      ],
+      "object_types": [
+        "PRG"
+      ],
+      "rule": "Les détails dépendent du contexte ; aucune non-applicabilité déduite du silence ou d’un autre système."
+    },
+    {
+      "id": "ASS_BAT_PNO",
+      "domain": "04",
+      "label": "Assurance PNO bâtiment",
+      "kind": "SIMPLE",
+      "attributes": [
+        "assurance_proprietaire_non_occupant"
+      ],
+      "object_types": [
+        "BAT"
+      ],
+      "rule": "Une valeur recevable documente la question ; le silence reste inconnu."
+    },
+    {
+      "id": "REG_ERP",
+      "domain": "05",
+      "label": "Classement ERP",
+      "kind": "CONDITIONNEL",
+      "attributes": [
+        "classe_erp",
+        "est_erp"
+      ],
+      "object_types": [
+        "BAT"
+      ],
+      "rule": "Les détails dépendent du contexte ; aucune non-applicabilité déduite du silence ou d’un autre système.",
+      "absence_evidence": {
+        "attribute_id": "est_erp",
+        "value": false
+      }
+    },
+    {
+      "id": "REG_FOY",
+      "domain": "05",
+      "label": "Convention foyer",
+      "kind": "CONDITIONNEL",
+      "attributes": [
+        "convention_specifique_foyer"
+      ],
+      "object_types": [
+        "BAT"
+      ],
+      "rule": "Les détails dépendent du contexte ; aucune non-applicabilité déduite du silence ou d’un autre système."
+    },
+    {
+      "id": "REG_TH",
+      "domain": "05",
+      "label": "Réglementation thermique",
+      "kind": "SIMPLE",
+      "attributes": [
+        "reglementation_thermique"
+      ],
+      "object_types": [
+        "BAT"
+      ],
+      "rule": "Une valeur recevable documente la question ; le silence reste inconnu."
+    },
+    {
+      "id": "REG_CERT",
+      "domain": "05",
+      "label": "Certification et label",
+      "kind": "COMPLEMENTAIRE",
+      "attributes": [
+        "certification_batiment",
+        "label_mon_logement_sante"
+      ],
+      "object_types": [
+        "BAT"
+      ],
+      "rule": "Les dimensions sont complémentaires ; aucune substitution implicite. Les champs du type d’objet sont distingués."
+    },
+    {
+      "id": "RIS_INONDATION",
+      "domain": "05",
+      "label": "Risque inondation",
+      "kind": "SIMPLE",
+      "attributes": [
+        "risque_inondation"
+      ],
+      "object_types": [
+        "RES"
+      ],
+      "rule": "Une valeur recevable documente la question ; le silence reste inconnu."
+    },
+    {
+      "id": "RIS_MOUVEMENT_TERRAIN",
+      "domain": "05",
+      "label": "Risque mouvement terrain",
+      "kind": "SIMPLE",
+      "attributes": [
+        "risque_mouvement_terrain"
+      ],
+      "object_types": [
+        "RES"
+      ],
+      "rule": "Une valeur recevable documente la question ; le silence reste inconnu."
+    },
+    {
+      "id": "RIS_RADON",
+      "domain": "05",
+      "label": "Risque radon",
+      "kind": "SIMPLE",
+      "attributes": [
+        "risque_radon"
+      ],
+      "object_types": [
+        "RES"
+      ],
+      "rule": "Une valeur recevable documente la question ; le silence reste inconnu."
+    },
+    {
+      "id": "RIS_RETRAIT_GONFLEMENT_ARGILES",
+      "domain": "05",
+      "label": "Risque retrait-gonflement argiles",
+      "kind": "SIMPLE",
+      "attributes": [
+        "risque_retrait_gonflement_argiles"
+      ],
+      "object_types": [
+        "RES"
+      ],
+      "rule": "Une valeur recevable documente la question ; le silence reste inconnu."
+    },
+    {
+      "id": "RIS_SISMIQUE",
+      "domain": "05",
+      "label": "Risque sismique",
+      "kind": "SIMPLE",
+      "attributes": [
+        "risque_sismique"
+      ],
+      "object_types": [
+        "RES"
+      ],
+      "rule": "Une valeur recevable documente la question ; le silence reste inconnu."
+    },
+    {
+      "id": "ZONE_FRR",
+      "domain": "05",
+      "label": "Zone FRR",
+      "kind": "SIMPLE",
+      "attributes": [
+        "zone_frr"
+      ],
+      "object_types": [
+        "PAR"
+      ],
+      "rule": "Une valeur recevable documente la question ; le silence reste inconnu."
+    },
+    {
+      "id": "ZONE_QPV",
+      "domain": "05",
+      "label": "Zone QPV",
+      "kind": "SIMPLE",
+      "attributes": [
+        "zone_qpv"
+      ],
+      "object_types": [
+        "PAR"
+      ],
+      "rule": "Une valeur recevable documente la question ; le silence reste inconnu."
+    },
+    {
+      "id": "ZONE_ZRR",
+      "domain": "05",
+      "label": "Zone ZRR",
+      "kind": "SIMPLE",
+      "attributes": [
+        "zone_zrr"
+      ],
+      "object_types": [
+        "PAR"
+      ],
+      "rule": "Une valeur recevable documente la question ; le silence reste inconnu."
+    },
+    {
+      "id": "LOG_TYPE",
+      "domain": "06",
+      "label": "Typologie et configuration du logement",
+      "kind": "COMPLEMENTAIRE",
+      "attributes": [
+        "configuration_niveaux_logement",
+        "typologie_logement"
+      ],
+      "object_types": [
+        "LOG"
+      ],
+      "rule": "Les dimensions sont complémentaires ; aucune substitution implicite. Les champs du type d’objet sont distingués."
+    },
+    {
+      "id": "LOG_SURF",
+      "domain": "06",
+      "label": "Surfaces du logement",
+      "kind": "COMPLEMENTAIRE",
+      "attributes": [
+        "surface_habitable_logement",
+        "surface_utile_logement"
+      ],
+      "object_types": [
+        "LOG"
+      ],
+      "rule": "Les dimensions sont complémentaires ; aucune substitution implicite. Les champs du type d’objet sont distingués."
+    },
+    {
+      "id": "PIE_TYPE",
+      "domain": "06",
+      "label": "Type de pièce",
+      "kind": "SIMPLE",
+      "attributes": [
+        "type_piece"
+      ],
+      "object_types": [
+        "PIE"
+      ],
+      "rule": "Une valeur recevable documente la question ; le silence reste inconnu."
+    },
+    {
+      "id": "PIE_SURF",
+      "domain": "06",
+      "label": "Surface de pièce",
+      "kind": "SIMPLE",
+      "attributes": [
+        "surface_piece"
+      ],
+      "object_types": [
+        "PIE"
+      ],
+      "rule": "Une valeur recevable documente la question ; le silence reste inconnu."
+    },
+    {
+      "id": "LOC_SURF",
+      "domain": "06",
+      "label": "Surface utile du local",
+      "kind": "SIMPLE",
+      "attributes": [
+        "surface_utile_local"
+      ],
+      "object_types": [
+        "LOC"
+      ],
+      "rule": "Une valeur recevable documente la question ; le silence reste inconnu."
+    },
+    {
+      "id": "EXP_SURF",
+      "domain": "06",
+      "label": "Surface extérieure privative",
+      "kind": "SIMPLE",
+      "attributes": [
+        "surface_espace_exterieur_privatif"
+      ],
+      "object_types": [
+        "EXP"
+      ],
+      "rule": "Une valeur recevable documente la question ; le silence reste inconnu."
+    },
+    {
+      "id": "DEP_USG",
+      "domain": "06",
+      "label": "Fonction et surface de dépendance",
+      "kind": "COMPLEMENTAIRE",
+      "attributes": [
+        "fonction_dependance",
+        "surface_dependance"
+      ],
+      "object_types": [
+        "DEP"
+      ],
+      "rule": "Les dimensions sont complémentaires ; aucune substitution implicite. Les champs du type d’objet sont distingués."
+    },
+    {
+      "id": "LPO_SURF",
+      "domain": "06",
+      "label": "Surface local poubelles",
+      "kind": "SIMPLE",
+      "attributes": [
+        "surface_local_poubelles"
+      ],
+      "object_types": [
+        "LPO"
+      ],
+      "rule": "Une valeur recevable documente la question ; le silence reste inconnu."
+    },
+    {
+      "id": "LVE_SURF",
+      "domain": "06",
+      "label": "Surface local vélos",
+      "kind": "SIMPLE",
+      "attributes": [
+        "surface_local_velos"
+      ],
+      "object_types": [
+        "LVE"
+      ],
+      "rule": "Une valeur recevable documente la question ; le silence reste inconnu."
+    },
+    {
+      "id": "PST_SURF",
+      "domain": "06",
+      "label": "Surface de stationnement",
+      "kind": "SIMPLE",
+      "attributes": [
+        "surface_place_stationnement"
+      ],
+      "object_types": [
+        "PST"
+      ],
+      "rule": "Une valeur recevable documente la question ; le silence reste inconnu."
+    },
+    {
+      "id": "PST_PORTE",
+      "domain": "06",
+      "label": "Fermeture de place",
+      "kind": "SIMPLE",
+      "attributes": [
+        "presence_porte_place_stationnement"
+      ],
+      "object_types": [
+        "PST"
+      ],
+      "rule": "Une valeur recevable documente la question ; le silence reste inconnu."
+    },
+    {
+      "id": "COM_SURF",
+      "domain": "06",
+      "label": "Surfaces des espaces communs",
+      "kind": "COMPLEMENTAIRE",
+      "attributes": [
+        "surface_murs",
+        "surface_murs_espaces_communs_batiment",
+        "surface_murs_espaces_communs_residence",
+        "surface_plafond",
+        "surface_plafond_espaces_communs_batiment",
+        "surface_plafond_espaces_communs_residence",
+        "surface_sol",
+        "surface_sol_espaces_communs_batiment",
+        "surface_sol_espaces_communs_residence"
+      ],
+      "object_types": [
+        "BAT",
+        "CAG",
+        "CIR",
+        "HAL",
+        "RES"
+      ],
+      "rule": "Les dimensions sont complémentaires ; aucune substitution implicite. Les champs du type d’objet sont distingués."
+    },
+    {
+      "id": "ENV_COUV",
+      "domain": "07",
+      "label": "Couverture",
+      "kind": "COMPLEMENTAIRE",
+      "attributes": [
+        "surface_couverture",
+        "type_couverture"
+      ],
+      "object_types": [
+        "BAT"
+      ],
+      "rule": "Les dimensions sont complémentaires ; aucune substitution implicite. Les champs du type d’objet sont distingués."
+    },
+    {
+      "id": "ENV_TERR",
+      "domain": "07",
+      "label": "Toiture terrasse",
+      "kind": "CONDITIONNEL",
+      "attributes": [
+        "surface_toiture_terrasse",
+        "type_toiture_terrasse"
+      ],
+      "object_types": [
+        "BAT"
+      ],
+      "rule": "Les détails dépendent du contexte ; aucune non-applicabilité déduite du silence ou d’un autre système."
+    },
+    {
+      "id": "ENV_FACADE",
+      "domain": "07",
+      "label": "Surfaces de façades par système",
+      "kind": "VARIANTES_COEXISTANTES",
+      "attributes": [
+        "surface_facade_ite_bardage",
+        "surface_facade_ite_enduit",
+        "surface_facade_iti_bardage",
+        "surface_facade_iti_enduit"
+      ],
+      "object_types": [
+        "BAT"
+      ],
+      "rule": "Les variantes peuvent coexister ; une variante renseignée ne prouve pas l’absence des autres."
+    },
+    {
+      "id": "ENV_MENU",
+      "domain": "07",
+      "label": "Surfaces de menuiseries par matériau",
+      "kind": "VARIANTES_COEXISTANTES",
+      "attributes": [
+        "surface_menuiseries_aluminium",
+        "surface_menuiseries_bois",
+        "surface_menuiseries_pvc"
+      ],
+      "object_types": [
+        "BAT"
+      ],
+      "rule": "Les variantes peuvent coexister ; une variante renseignée ne prouve pas l’absence des autres."
+    },
+    {
+      "id": "ENV_OCC",
+      "domain": "07",
+      "label": "Occultations",
+      "kind": "VARIANTES_COEXISTANTES",
+      "attributes": [
+        "occultations_electrifiees",
+        "surface_occultations_autres",
+        "surface_volets_roulants_integres"
+      ],
+      "object_types": [
+        "BAT"
+      ],
+      "rule": "Les variantes peuvent coexister ; une variante renseignée ne prouve pas l’absence des autres."
+    },
+    {
+      "id": "ENV_ETANCH",
+      "domain": "07",
+      "label": "Étanchéité extérieure privative",
+      "kind": "CONDITIONNEL",
+      "attributes": [
+        "etancheite_espace_exterieur"
+      ],
+      "object_types": [
+        "EXP"
+      ],
+      "rule": "Les détails dépendent du contexte ; aucune non-applicabilité déduite du silence ou d’un autre système."
+    },
+    {
+      "id": "ENV_SECUR",
+      "domain": "07",
+      "label": "Protections toiture",
+      "kind": "COMPLEMENTAIRE",
+      "attributes": [
+        "garde_corps_toiture_protection_collective",
+        "nombre_lignes_vie"
+      ],
+      "object_types": [
+        "BAT"
+      ],
+      "rule": "Les dimensions sont complémentaires ; aucune substitution implicite. Les champs du type d’objet sont distingués."
+    },
+    {
+      "id": "ENV_GARDE",
+      "domain": "07",
+      "label": "Garde-corps façades",
+      "kind": "SIMPLE",
+      "attributes": [
+        "longueur_garde_corps_facade"
+      ],
+      "object_types": [
+        "BAT"
+      ],
+      "rule": "Une valeur recevable documente la question ; le silence reste inconnu."
+    },
+    {
+      "id": "ENV_TOIT",
+      "domain": "07",
+      "label": "Équipements de toiture",
+      "kind": "COMPLEMENTAIRE",
+      "attributes": [
+        "nombre_antennes_toiture",
+        "nombre_chassis_toiture"
+      ],
+      "object_types": [
+        "BAT"
+      ],
+      "rule": "Les dimensions sont complémentaires ; aucune substitution implicite. Les champs du type d’objet sont distingués."
+    },
+    {
+      "id": "CHA_IND_GEN",
+      "domain": "08",
+      "label": "Génération individuelle",
+      "kind": "CONDITIONNEL",
+      "attributes": [
+        "nombre_generateurs_chauffage_individuel",
+        "type_generateur_chauffage_individuel"
+      ],
+      "object_types": [
+        "LOG"
+      ],
+      "rule": "Les détails dépendent du contexte ; aucune non-applicabilité déduite du silence ou d’un autre système.",
+      "absence_evidence": {
+        "attribute_id": "nombre_generateurs_chauffage_individuel",
+        "value": 0
+      }
+    },
+    {
+      "id": "CHA_IND_EM",
+      "domain": "08",
+      "label": "Émission individuelle",
+      "kind": "CONDITIONNEL",
+      "attributes": [
+        "nombre_emetteurs_chauffage_individuel",
+        "type_emetteur_chauffage_individuel"
+      ],
+      "object_types": [
+        "LOG"
+      ],
+      "rule": "Les détails dépendent du contexte ; aucune non-applicabilité déduite du silence ou d’un autre système.",
+      "absence_evidence": {
+        "attribute_id": "nombre_emetteurs_chauffage_individuel",
+        "value": 0
+      }
+    },
+    {
+      "id": "CHA_IND_COMPT",
+      "domain": "08",
+      "label": "Comptage individuel chauffage",
+      "kind": "COMPLEMENTAIRE",
+      "attributes": [
+        "nombre_compteurs_rfc",
+        "presence_compteur_thermique_individuel_chauffage"
+      ],
+      "object_types": [
+        "LOG"
+      ],
+      "rule": "Les dimensions sont complémentaires ; aucune substitution implicite. Les champs du type d’objet sont distingués."
+    },
+    {
+      "id": "CHA_COL_GEN",
+      "domain": "08",
+      "label": "Génération collective",
+      "kind": "CONDITIONNEL",
+      "attributes": [
+        "nombre_generateurs_chauffage_collectif",
+        "type_generation_chauffage_collectif"
+      ],
+      "object_types": [
+        "LTE"
+      ],
+      "rule": "Les détails dépendent du contexte ; aucune non-applicabilité déduite du silence ou d’un autre système.",
+      "absence_evidence": {
+        "attribute_id": "nombre_generateurs_chauffage_collectif",
+        "value": 0
+      }
+    },
+    {
+      "id": "CHA_COL_EM",
+      "domain": "08",
+      "label": "Émission collective",
+      "kind": "CONDITIONNEL",
+      "attributes": [
+        "nombre_emetteurs_chauffage_collectif",
+        "type_emetteur_chauffage_collectif"
+      ],
+      "object_types": [
+        "BAT"
+      ],
+      "rule": "Les détails dépendent du contexte ; aucune non-applicabilité déduite du silence ou d’un autre système.",
+      "absence_evidence": {
+        "attribute_id": "nombre_emetteurs_chauffage_collectif",
+        "value": 0
+      }
+    },
+    {
+      "id": "CHA_COL_DIST",
+      "domain": "08",
+      "label": "Distribution collective",
+      "kind": "COMPLEMENTAIRE",
+      "attributes": [
+        "longueur_reseau_chauffage",
+        "nombre_reseaux_distribution_chauffage_collectif"
+      ],
+      "object_types": [
+        "BAT"
+      ],
+      "rule": "Les dimensions sont complémentaires ; aucune substitution implicite. Les champs du type d’objet sont distingués."
+    },
+    {
+      "id": "CHA_COL_REG",
+      "domain": "08",
+      "label": "Régulation collective",
+      "kind": "COMPLEMENTAIRE",
+      "attributes": [
+        "nombre_equipements_regulation_chauffage_collectif",
+        "nombre_servomoteurs_chauffage_collectif",
+        "nombre_thermostats_chauffage_collectif",
+        "nombre_vannes_regulation_chauffage_collectif"
+      ],
+      "object_types": [
+        "LTE"
+      ],
+      "rule": "Les dimensions sont complémentaires ; aucune substitution implicite. Les champs du type d’objet sont distingués."
+    },
+    {
+      "id": "CHA_COL_POMP",
+      "domain": "08",
+      "label": "Pompes chauffage collectif",
+      "kind": "CONDITIONNEL",
+      "attributes": [
+        "modele_pompe_chauffage_collectif",
+        "nombre_pompes_chauffage_collectif"
+      ],
+      "object_types": [
+        "LTE"
+      ],
+      "rule": "Les détails dépendent du contexte ; aucune non-applicabilité déduite du silence ou d’un autre système.",
+      "absence_evidence": {
+        "attribute_id": "nombre_pompes_chauffage_collectif",
+        "value": 0
+      }
+    },
+    {
+      "id": "CHA_COL_VASE",
+      "domain": "08",
+      "label": "Vases d'expansion",
+      "kind": "SIMPLE",
+      "attributes": [
+        "nombre_vases_expansion"
+      ],
+      "object_types": [
+        "LTE"
+      ],
+      "rule": "Une valeur recevable documente la question ; le silence reste inconnu."
+    },
+    {
+      "id": "CHA_COL_DESEM",
+      "domain": "08",
+      "label": "Désembouage",
+      "kind": "CONDITIONNEL",
+      "attributes": [
+        "nombre_operations_desembouage"
+      ],
+      "object_types": [
+        "LTE"
+      ],
+      "rule": "Les détails dépendent du contexte ; aucune non-applicabilité déduite du silence ou d’un autre système."
+    },
+    {
+      "id": "CHA_COL_COMPT",
+      "domain": "08",
+      "label": "Comptage collectif chauffage",
+      "kind": "SIMPLE",
+      "attributes": [
+        "presence_compteur_thermique_collectif_chauffage"
+      ],
+      "object_types": [
+        "BAT"
+      ],
+      "rule": "Une valeur recevable documente la question ; le silence reste inconnu."
+    },
+    {
+      "id": "CHA_URB",
+      "domain": "08",
+      "label": "Chauffage urbain",
+      "kind": "CONDITIONNEL",
+      "attributes": [
+        "date_raccordement_chauffage_urbain",
+        "nom_reseau_chauffage_urbain",
+        "type_raccordement_chauffage_urbain"
+      ],
+      "object_types": [
+        "LTE"
+      ],
+      "rule": "Les détails dépendent du contexte ; aucune non-applicabilité déduite du silence ou d’un autre système."
+    },
+    {
+      "id": "ECS_IND_GEN",
+      "domain": "08",
+      "label": "Production ECS individuelle",
+      "kind": "CONDITIONNEL",
+      "attributes": [
+        "nombre_equipements_ecs_individuelle",
+        "type_production_ecs_individuelle"
+      ],
+      "object_types": [
+        "LOG"
+      ],
+      "rule": "Les détails dépendent du contexte ; aucune non-applicabilité déduite du silence ou d’un autre système.",
+      "absence_evidence": {
+        "attribute_id": "nombre_equipements_ecs_individuelle",
+        "value": 0
+      }
+    },
+    {
+      "id": "ECS_IND_COMPT",
+      "domain": "08",
+      "label": "Comptage ECS individuel",
+      "kind": "SIMPLE",
+      "attributes": [
+        "presence_compteur_volumetrique_individuel_ecs"
+      ],
+      "object_types": [
+        "LOG"
+      ],
+      "rule": "Une valeur recevable documente la question ; le silence reste inconnu."
+    },
+    {
+      "id": "ECS_COL_GEN",
+      "domain": "08",
+      "label": "Stockage / production ECS collective",
+      "kind": "CONDITIONNEL",
+      "attributes": [
+        "nombre_ballons_ecs_collective",
+        "type_stockage_ecs_collective",
+        "volume_stockage_ecs_collective"
+      ],
+      "object_types": [
+        "LTE"
+      ],
+      "rule": "Les détails dépendent du contexte ; aucune non-applicabilité déduite du silence ou d’un autre système."
+    },
+    {
+      "id": "ECS_COL_DIST",
+      "domain": "08",
+      "label": "Distribution ECS collective",
+      "kind": "COMPLEMENTAIRE",
+      "attributes": [
+        "longueur_reseau_ecs",
+        "nombre_reseaux_distribution_ecs_collective"
+      ],
+      "object_types": [
+        "BAT"
+      ],
+      "rule": "Les dimensions sont complémentaires ; aucune substitution implicite. Les champs du type d’objet sont distingués."
+    },
+    {
+      "id": "ECS_COL_COMPT",
+      "domain": "08",
+      "label": "Comptage ECS collectif",
+      "kind": "SIMPLE",
+      "attributes": [
+        "presence_compteur_volumetrique_collectif_ecs"
+      ],
+      "object_types": [
+        "BAT"
+      ],
+      "rule": "Une valeur recevable documente la question ; le silence reste inconnu."
+    },
+    {
+      "id": "VENT_IND",
+      "domain": "08",
+      "label": "Ventilation individuelle",
+      "kind": "CONDITIONNEL",
+      "attributes": [
+        "nombre_systemes_ventilation_individuelle",
+        "type_ventilation_individuelle"
+      ],
+      "object_types": [
+        "LOG"
+      ],
+      "rule": "Les détails dépendent du contexte ; aucune non-applicabilité déduite du silence ou d’un autre système.",
+      "absence_evidence": {
+        "attribute_id": "nombre_systemes_ventilation_individuelle",
+        "value": 0
+      }
+    },
+    {
+      "id": "VENT_COL",
+      "domain": "08",
+      "label": "Ventilation collective",
+      "kind": "CONDITIONNEL",
+      "attributes": [
+        "nombre_systemes_ventilation_collective",
+        "type_ventilation_collective"
+      ],
+      "object_types": [
+        "BAT"
+      ],
+      "rule": "Les détails dépendent du contexte ; aucune non-applicabilité déduite du silence ou d’un autre système.",
+      "absence_evidence": {
+        "attribute_id": "nombre_systemes_ventilation_collective",
+        "value": 0
+      }
+    },
+    {
+      "id": "EAU_COL",
+      "domain": "09",
+      "label": "Distribution eau froide collective",
+      "kind": "COMPLEMENTAIRE",
+      "attributes": [
+        "eau_froide_collective_sans_gestion_concessionnaire",
+        "longueur_reseau_eau_potable"
+      ],
+      "object_types": [
+        "BAT"
+      ],
+      "rule": "Les dimensions sont complémentaires ; aucune substitution implicite. Les champs du type d’objet sont distingués."
+    },
+    {
+      "id": "EAU_PDL_COL",
+      "domain": "09",
+      "label": "Point de livraison eau commun",
+      "kind": "CONDITIONNEL",
+      "attributes": [
+        "numero_pdl_eau_parties_communes",
+        "usage_pdl_eau_parties_communes"
+      ],
+      "object_types": [
+        "BAT"
+      ],
+      "rule": "Les détails dépendent du contexte ; aucune non-applicabilité déduite du silence ou d’un autre système."
+    },
+    {
+      "id": "EAU_PDL_CHA",
+      "domain": "09",
+      "label": "Point de livraison eau chaufferie",
+      "kind": "CONDITIONNEL",
+      "attributes": [
+        "numero_pdl_eau_chaufferie"
+      ],
+      "object_types": [
+        "LTE"
+      ],
+      "rule": "Les détails dépendent du contexte ; aucune non-applicabilité déduite du silence ou d’un autre système."
+    },
+    {
+      "id": "EAU_PDL_IND",
+      "domain": "09",
+      "label": "Point de livraison eau privatif",
+      "kind": "SIMPLE",
+      "attributes": [
+        "presence_pdl_eau_privatif"
+      ],
+      "object_types": [
+        "LOG"
+      ],
+      "rule": "Une valeur recevable documente la question ; le silence reste inconnu."
+    },
+    {
+      "id": "EAU_PLOMB",
+      "domain": "09",
+      "label": "Installation plomberie",
+      "kind": "SIMPLE",
+      "attributes": [
+        "presence_installation_plomberie"
+      ],
+      "object_types": [
+        "LOG"
+      ],
+      "rule": "Une valeur recevable documente la question ; le silence reste inconnu."
+    },
+    {
+      "id": "EAU_SAN",
+      "domain": "09",
+      "label": "Installation sanitaire",
+      "kind": "SIMPLE",
+      "attributes": [
+        "presence_installation_sanitaire"
+      ],
+      "object_types": [
+        "LOG"
+      ],
+      "rule": "Une valeur recevable documente la question ; le silence reste inconnu."
+    },
+    {
+      "id": "EAU_BAIN",
+      "domain": "09",
+      "label": "Équipements bain/douche",
+      "kind": "VARIANTES_COEXISTANTES",
+      "attributes": [
+        "nombre_baignoires",
+        "nombre_douches"
+      ],
+      "object_types": [
+        "PIE"
+      ],
+      "rule": "Les variantes peuvent coexister ; une variante renseignée ne prouve pas l’absence des autres. Périmètre ciblé SDB/SDE : exclusion seulement pour une désignation explicite reconnue, sans preuve sanitaire directe contraire.",
+      "scope": {
+        "type": "PIECE_SANITAIRE",
+        "attribute_id": "type_piece",
+        "included": [
+          "sdb",
+          "sde",
+          "salle de bains",
+          "salle de bain",
+          "salle d eau"
+        ],
+        "excluded_patterns": [
+          "^chambre(?: [0-9]+)?(?: (?:pl|placard))?$",
+          "^sejour(?: cuisine)?(?: (?:pl|placard))?$",
+          "^entree(?: (?:pl|placard))?$",
+          "^dgt(?: (?:pl|placard))?$",
+          "^degagement(?: (?:pl|placard))?$",
+          "^wc(?: (?:pl|placard))?$"
+        ]
+      }
+    },
+    {
+      "id": "EAU_WC",
+      "domain": "09",
+      "label": "Chasses d'eau double flux",
+      "kind": "SIMPLE",
+      "attributes": [
+        "nombre_chasses_eau_double_flux"
+      ],
+      "object_types": [
+        "PIE"
+      ],
+      "rule": "Une valeur recevable documente la question ; le silence reste inconnu."
+    },
+    {
+      "id": "EAU_DISCO",
+      "domain": "09",
+      "label": "Disconnecteurs",
+      "kind": "CONDITIONNEL",
+      "attributes": [
+        "modele_disconnecteur",
+        "nombre_disconnecteurs"
+      ],
+      "object_types": [
+        "LTE"
+      ],
+      "rule": "Les détails dépendent du contexte ; aucune non-applicabilité déduite du silence ou d’un autre système.",
+      "absence_evidence": {
+        "attribute_id": "nombre_disconnecteurs",
+        "value": 0
+      }
+    },
+    {
+      "id": "EAU_RELEV",
+      "domain": "09",
+      "label": "Pompes de relevage",
+      "kind": "CONDITIONNEL",
+      "attributes": [
+        "modele_pompe_relevage",
+        "nombre_pompes_relevage"
+      ],
+      "object_types": [
+        "BAT"
+      ],
+      "rule": "Les détails dépendent du contexte ; aucune non-applicabilité déduite du silence ou d’un autre système.",
+      "absence_evidence": {
+        "attribute_id": "nombre_pompes_relevage",
+        "value": 0
+      }
+    },
+    {
+      "id": "EAU_SURP",
+      "domain": "09",
+      "label": "Surpresseurs",
+      "kind": "SIMPLE",
+      "attributes": [
+        "nombre_surpresseurs"
+      ],
+      "object_types": [
+        "BAT"
+      ],
+      "rule": "Une valeur recevable documente la question ; le silence reste inconnu."
+    },
+    {
+      "id": "EAU_PLUIE",
+      "domain": "09",
+      "label": "Récupération d'eau de pluie",
+      "kind": "SIMPLE",
+      "attributes": [
+        "nombre_recuperateurs_eau_pluie"
+      ],
+      "object_types": [
+        "BAT"
+      ],
+      "rule": "Une valeur recevable documente la question ; le silence reste inconnu."
+    },
+    {
+      "id": "GAZ_CHA",
+      "domain": "09",
+      "label": "PCE chaufferie",
+      "kind": "CONDITIONNEL",
+      "attributes": [
+        "numero_pce_gaz_chaufferie"
+      ],
+      "object_types": [
+        "LTE"
+      ],
+      "rule": "Les détails dépendent du contexte ; aucune non-applicabilité déduite du silence ou d’un autre système."
+    },
+    {
+      "id": "GAZ_COL",
+      "domain": "09",
+      "label": "PCE parties communes",
+      "kind": "CONDITIONNEL",
+      "attributes": [
+        "numero_pce_gaz_parties_communes",
+        "usage_pce_gaz_parties_communes"
+      ],
+      "object_types": [
+        "BAT"
+      ],
+      "rule": "Les détails dépendent du contexte ; aucune non-applicabilité déduite du silence ou d’un autre système."
+    },
+    {
+      "id": "GAZ_IND",
+      "domain": "09",
+      "label": "PCE privatif",
+      "kind": "SIMPLE",
+      "attributes": [
+        "presence_pce_gaz_privatif"
+      ],
+      "object_types": [
+        "LOG"
+      ],
+      "rule": "Une valeur recevable documente la question ; le silence reste inconnu."
+    },
+    {
+      "id": "GAZ_CUIS",
+      "domain": "09",
+      "label": "Gaz de cuisine / ROAI",
+      "kind": "CONDITIONNEL",
+      "attributes": [
+        "nombre_tiges_cuisine_gaz",
+        "presence_robinet_roai"
+      ],
+      "object_types": [
+        "PIE"
+      ],
+      "rule": "Les détails dépendent du contexte ; aucune non-applicabilité déduite du silence ou d’un autre système."
+    },
+    {
+      "id": "ELEC_INST",
+      "domain": "09",
+      "label": "Distribution électrique",
+      "kind": "SIMPLE",
+      "attributes": [
+        "presence_installation_electrique_distribution"
+      ],
+      "object_types": [
+        "BAT",
+        "CAG",
+        "CIR",
+        "HAL",
+        "LOC",
+        "LOG",
+        "LTE"
+      ],
+      "rule": "Une valeur recevable documente la question ; le silence reste inconnu."
+    },
+    {
+      "id": "ELEC_COL",
+      "domain": "09",
+      "label": "PDL électricité commun",
+      "kind": "CONDITIONNEL",
+      "attributes": [
+        "numero_pdl_electricite_parties_communes",
+        "usage_pdl_electricite_parties_communes"
+      ],
+      "object_types": [
+        "BAT"
+      ],
+      "rule": "Les détails dépendent du contexte ; aucune non-applicabilité déduite du silence ou d’un autre système."
+    },
+    {
+      "id": "ELEC_IND",
+      "domain": "09",
+      "label": "PDL électricité logement",
+      "kind": "CONDITIONNEL",
+      "attributes": [
+        "numero_pdl_electricite_logement"
+      ],
+      "object_types": [
+        "LOG"
+      ],
+      "rule": "Les détails dépendent du contexte ; aucune non-applicabilité déduite du silence ou d’un autre système."
+    },
+    {
+      "id": "ELEC_PV",
+      "domain": "09",
+      "label": "Installation photovoltaïque",
+      "kind": "CONDITIONNEL",
+      "attributes": [
+        "description_installation_photovoltaique",
+        "nombre_panneaux_photovoltaiques",
+        "usage_electricite_photovoltaique"
+      ],
+      "object_types": [
+        "BAT"
+      ],
+      "rule": "Les détails dépendent du contexte ; aucune non-applicabilité déduite du silence ou d’un autre système."
+    },
+    {
+      "id": "ELEC_SOLTH",
+      "domain": "09",
+      "label": "Solaire thermique",
+      "kind": "SIMPLE",
+      "attributes": [
+        "nombre_panneaux_solaires_thermiques"
+      ],
+      "object_types": [
+        "BAT"
+      ],
+      "rule": "Une valeur recevable documente la question ; le silence reste inconnu."
+    },
+    {
+      "id": "ASC",
+      "domain": "10",
+      "label": "Ascenseur",
+      "kind": "CONDITIONNEL",
+      "attributes": [
+        "charge_maximale_ascenseur",
+        "marque_ascenseur",
+        "nombre_niveaux_desservis_ascenseur",
+        "presence_ascenseur"
+      ],
+      "object_types": [
+        "CAG"
+      ],
+      "rule": "Les détails dépendent du contexte ; aucune non-applicabilité déduite du silence ou d’un autre système.",
+      "absence_evidence": {
+        "attribute_id": "presence_ascenseur",
+        "value": false
+      }
+    },
+    {
+      "id": "ACC_HALL",
+      "domain": "10",
+      "label": "Portes du hall",
+      "kind": "COMPLEMENTAIRE",
+      "attributes": [
+        "nombre_portes_hall",
+        "nombre_portes_hall_electrifiees"
+      ],
+      "object_types": [
+        "HAL"
+      ],
+      "rule": "Les dimensions sont complémentaires ; aucune substitution implicite. Les champs du type d’objet sont distingués."
+    },
+    {
+      "id": "ACC_LOG",
+      "domain": "10",
+      "label": "Portes palières",
+      "kind": "COMPLEMENTAIRE",
+      "attributes": [
+        "nombre_portes_palieres_electrifiees",
+        "nombre_portes_palieres_logement"
+      ],
+      "object_types": [
+        "LOG"
+      ],
+      "rule": "Les dimensions sont complémentaires ; aucune substitution implicite. Les champs du type d’objet sont distingués."
+    },
+    {
+      "id": "ACC_CTRL",
+      "domain": "10",
+      "label": "Contrôle d'accès hall",
+      "kind": "VARIANTES_COEXISTANTES",
+      "attributes": [
+        "nombre_dispositifs_controle_d_acces",
+        "nombre_dispositifs_interphone_a_bouton",
+        "nombre_dispositifs_interphone_a_defilement",
+        "nombre_dispositifs_interphone_a_digicode",
+        "nombre_dispositifs_urmet",
+        "nombre_dispositifs_visiophone"
+      ],
+      "object_types": [
+        "HAL"
+      ],
+      "rule": "Les variantes peuvent coexister ; une variante renseignée ne prouve pas l’absence des autres."
+    },
+    {
+      "id": "ACC_AUT",
+      "domain": "10",
+      "label": "Portes automatiques par type",
+      "kind": "VARIANTES_COEXISTANTES",
+      "attributes": [
+        "nombre_portes_automatiques_basculante",
+        "nombre_portes_automatiques_battante",
+        "nombre_portes_automatiques_coulissante",
+        "nombre_portes_automatiques_levante",
+        "nombre_portes_automatiques_sectionnable"
+      ],
+      "object_types": [
+        "BAT"
+      ],
+      "rule": "Les variantes peuvent coexister ; une variante renseignée ne prouve pas l’absence des autres."
+    },
+    {
+      "id": "ACC_HORS",
+      "domain": "10",
+      "label": "Portes contrôlées hors hall",
+      "kind": "SIMPLE",
+      "attributes": [
+        "nombre_portes_pietonnes_controle_acces_hors_hall"
+      ],
+      "object_types": [
+        "BAT"
+      ],
+      "rule": "Une valeur recevable documente la question ; le silence reste inconnu."
+    },
+    {
+      "id": "ACC_BAL",
+      "domain": "10",
+      "label": "Boîtes aux lettres",
+      "kind": "SIMPLE",
+      "attributes": [
+        "nombre_boites_aux_lettres"
+      ],
+      "object_types": [
+        "BAT"
+      ],
+      "rule": "Une valeur recevable documente la question ; le silence reste inconnu."
+    },
+    {
+      "id": "ACC_VIDEO",
+      "domain": "10",
+      "label": "Vidéosurveillance",
+      "kind": "SIMPLE",
+      "attributes": [
+        "nombre_dispositifs_videosurveillance"
+      ],
+      "object_types": [
+        "RES"
+      ],
+      "rule": "Une valeur recevable documente la question ; le silence reste inconnu."
+    },
+    {
+      "id": "SEC_FUM",
+      "domain": "10",
+      "label": "Détecteurs fumée",
+      "kind": "SIMPLE",
+      "attributes": [
+        "nombre_detecteurs_fumee"
+      ],
+      "object_types": [
+        "LOG"
+      ],
+      "rule": "Une valeur recevable documente la question ; le silence reste inconnu."
+    },
+    {
+      "id": "SEC_CO",
+      "domain": "10",
+      "label": "Détecteurs CO",
+      "kind": "SIMPLE",
+      "attributes": [
+        "nombre_detecteurs_monoxyde_carbone"
+      ],
+      "object_types": [
+        "LOG"
+      ],
+      "rule": "Une valeur recevable documente la question ; le silence reste inconnu."
+    },
+    {
+      "id": "SEC_SSI",
+      "domain": "10",
+      "label": "Systèmes SSI",
+      "kind": "SIMPLE",
+      "attributes": [
+        "nombre_systemes_ssi"
+      ],
+      "object_types": [
+        "RES"
+      ],
+      "rule": "Une valeur recevable documente la question ; le silence reste inconnu."
+    },
+    {
+      "id": "SEC_COL",
+      "domain": "10",
+      "label": "Colonnes sèches",
+      "kind": "SIMPLE",
+      "attributes": [
+        "nombre_colonnes_seches"
+      ],
+      "object_types": [
+        "BAT"
+      ],
+      "rule": "Une valeur recevable documente la question ; le silence reste inconnu."
+    },
+    {
+      "id": "SEC_DES",
+      "domain": "10",
+      "label": "Désenfumage cage",
+      "kind": "SIMPLE",
+      "attributes": [
+        "nombre_trappes_desenfumage"
+      ],
+      "object_types": [
+        "CAG"
+      ],
+      "rule": "Une valeur recevable documente la question ; le silence reste inconnu."
+    },
+    {
+      "id": "EXT_EU",
+      "domain": "11",
+      "label": "Assainissement eaux usées",
+      "kind": "SIMPLE",
+      "attributes": [
+        "longueur_reseau_assainissement_eu"
+      ],
+      "object_types": [
+        "EXT"
+      ],
+      "rule": "Une valeur recevable documente la question ; le silence reste inconnu."
+    },
+    {
+      "id": "EXT_BASS",
+      "domain": "11",
+      "label": "Bassin de rétention",
+      "kind": "SIMPLE",
+      "attributes": [
+        "presence_bassin_retention"
+      ],
+      "object_types": [
+        "EXT"
+      ],
+      "rule": "Une valeur recevable documente la question ; le silence reste inconnu."
+    },
+    {
+      "id": "EXT_CIR",
+      "domain": "11",
+      "label": "Surface circulation extérieure",
+      "kind": "SIMPLE",
+      "attributes": [
+        "surface_zone_circulation_exterieure"
+      ],
+      "object_types": [
+        "CEX"
+      ],
+      "rule": "Une valeur recevable documente la question ; le silence reste inconnu."
+    },
+    {
+      "id": "EXT_BORN",
+      "domain": "11",
+      "label": "Bornes escamotables",
+      "kind": "SIMPLE",
+      "attributes": [
+        "nombre_bornes_escamotables"
+      ],
+      "object_types": [
+        "CEX"
+      ],
+      "rule": "Une valeur recevable documente la question ; le silence reste inconnu."
+    },
+    {
+      "id": "EXT_AJE",
+      "domain": "11",
+      "label": "Aire de jeux",
+      "kind": "SIMPLE",
+      "attributes": [
+        "surface_aire_jeux"
+      ],
+      "object_types": [
+        "AJE"
+      ],
+      "rule": "Une valeur recevable documente la question ; le silence reste inconnu."
+    },
+    {
+      "id": "VEG_SURF",
+      "domain": "11",
+      "label": "Usage et surface végétalisée",
+      "kind": "COMPLEMENTAIRE",
+      "attributes": [
+        "surface_enherbee",
+        "surface_espace_vegetalise",
+        "usage_espace_vegetalise"
+      ],
+      "object_types": [
+        "VEG"
+      ],
+      "rule": "Les dimensions sont complémentaires ; aucune substitution implicite. Les champs du type d’objet sont distingués."
+    },
+    {
+      "id": "VEG_PLANT",
+      "domain": "11",
+      "label": "Arbres et haies",
+      "kind": "COMPLEMENTAIRE",
+      "attributes": [
+        "longueur_haies",
+        "nombre_arbres"
+      ],
+      "object_types": [
+        "VEG"
+      ],
+      "rule": "Les dimensions sont complémentaires ; aucune substitution implicite. Les champs du type d’objet sont distingués."
+    },
+    {
+      "id": "VEG_JARD",
+      "domain": "11",
+      "label": "Jardin partagé",
+      "kind": "CONDITIONNEL",
+      "attributes": [
+        "gestionnaire_jardin_partage",
+        "presence_point_eau_jardin_partage"
+      ],
+      "object_types": [
+        "VEG"
+      ],
+      "rule": "Les détails dépendent du contexte ; aucune non-applicabilité déduite du silence ou d’un autre système."
+    }
+  ]
+}

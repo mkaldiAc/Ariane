@@ -33,6 +33,7 @@ Consulter [GUIDE_APPLICATIONS.md](GUIDE_APPLICATIONS.md) pour les chemins de lan
 
 - [Structure patrimoniale](referentiel/structure-patrimoniale.md)
 - [Référentiel attributaire](referentiel/attributs-patrimoniaux.md)
+- [Groupes et couverture de la connaissance](referentiel/groupes-connaissance.md)
 - [Relations](referentiel/relations.md)
 - [Processus CAPTURE / CURRENT / validation](processus/capture-current-validation-structure.md)
 - [Arbitrages de structure](decisions/journal-arbitrages-structure.md)

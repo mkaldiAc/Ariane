@@ -84,3 +84,40 @@ for(const type of relations.circulation_physique_prioritaire.applies_to){
   assert.ok(objects[type]?.allowed_parents.includes('CIR'),'Règle CIR incohérente : '+type);
 }
 console.info('Conformité IA/application V2 : OK — version '+version+', '+Object.keys(objects).length+' types, '+canonical.length+' attributs. Aucune requête réseau.');
+
+const knowledgePath='ia/referentiel/groupes-connaissance.yaml';
+const knowledge=JSON.parse(norm(knowledgePath)); // JSON est un sous-ensemble de YAML 1.2.
+assert.deepEqual(snapshot('groupes-connaissance.json'),knowledge,'Divergence du référentiel analytique embarqué');
+assert.ok(manifest.includes('path: "'+knowledgePath+'"')&&manifest.includes('scope: "RESTITUTION_ONLY"'),'Ressource analytique non déclarée');
+assert.equal(knowledge.canonical_attribute_count,declared);
+assert.equal(knowledge.groups.length,knowledge.group_count);
+assert.equal(knowledge.groups.length,159,'Nombre de groupes validé');
+assert.equal(knowledge.domains.length,11,'Nombre de domaines validé');
+const domainIds=new Set(knowledge.domains.map(d=>d.id));
+assert.equal(domainIds.size,knowledge.domains.length,'Domaine dupliqué');
+const ids=new Set(),seenAttrs=new Set(),byId=new Map(canonical.map(a=>[a.attributeId,a]));
+for(const group of knowledge.groups){
+  assert.ok(group.id&&group.label&&group.rule&&domainIds.has(group.domain),'Groupe incomplet : '+group.id);
+  assert.ok(!ids.has(group.id),'Groupe dupliqué : '+group.id);ids.add(group.id);
+  assert.ok(['SIMPLE','COMPLEMENTAIRE','CONDITIONNEL','VARIANTES_COEXISTANTES'].includes(group.kind),'Logique inconnue : '+group.id);
+  assert.ok(group.attributes.length>0,'Groupe vide : '+group.id);
+  const objectTypes=new Set();
+  for(const id of group.attributes){
+    assert.ok(byId.has(id)&&!seenAttrs.has(id),'Attribut absent ou dupliqué : '+id);seenAttrs.add(id);
+    for(const type of byId.get(id).objects){assert.ok(objects[type],'Type inconnu : '+type);objectTypes.add(type)}
+  }
+  assert.deepEqual([...objectTypes].sort(),[...group.object_types].sort(),'Périmètre objet divergent : '+group.id);
+  if(group.absence_evidence){
+    const e=group.absence_evidence;
+    assert.ok(group.attributes.includes(e.attribute_id),'Preuve hors du groupe : '+group.id);
+    assert.ok(e.value===false||e.value===0,'Preuve d’absence invalide : '+group.id);
+    assert.ok(e.value===false?byId.get(e.attribute_id).dataType==='Booléen':byId.get(e.attribute_id).dataType==='Nombre entier','Type de preuve incompatible : '+group.id);
+  }
+  if(group.scope){
+    assert.equal(group.scope.type,'PIECE_SANITAIRE');
+    assert.ok(group.object_types.includes('PIE')&&byId.has(group.scope.attribute_id));
+    for(const p of group.scope.excluded_patterns)new RegExp(p);
+  }
+}
+assert.deepEqual([...seenAttrs].sort(),canonical.map(a=>a.attributeId).sort(),'Partition des 278 attributs incomplète');
+console.info('Référentiel de connaissance : '+knowledge.group_count+' groupes, '+knowledge.domains.length+' domaines, partition exacte des '+declared+' attributs.');

@@ -82,3 +82,7 @@ Toute valeur non explicite doit conserver la règle utilisée et les données d'
 La validation humaine des observations ne fait pas partie de la captation IA.
 
 L'IA ne produit jamais de statut métier de validation et ne choisit jamais une observation comme valeur de référence.
+
+## Séparation entre captation et couverture de la connaissance
+
+La grille analytique `ia/referentiel/groupes-connaissance.yaml` ne change ni les conditions de captation ni les identifiants, types d'objets, types de valeurs et unités du catalogue canonique. Le taux de couverture ne définit pas la liste des données à capter : toute observation démontrable reste captée et sourcée. Les variantes d'un groupe peuvent coexister ; la présence d'une variante ne signifie pas l'absence des autres. Une valeur négative ou nulle ne peut établir une absence que si elle est effectivement étayée. Le suivi analytique appartient à la restitution, sans écriture de statuts de connaissance dans les CAPTURE ou CURRENT.

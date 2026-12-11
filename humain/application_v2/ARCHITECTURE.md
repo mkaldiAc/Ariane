@@ -78,3 +78,9 @@ Le retrait d'un objet de CURRENT ne détruit pas les données des CAPTURE ; leur
 ## Suivi humain des propositions
 
 Les propositions documentaires sont consolidées avec leur état opérationnel dans current/propositions_structure.json. La V2 superpose les décisions persistées aux constats historiques ; un fichier absent est compatible avec l'ancien format, mais toute autre erreur de lecture bloque le suivi. L'action indépendante ARBITRER_PROPOSITIONS est préparée par l'interface et exécutée uniquement après confirmation humaine ; elle ne crée pas de STR et ne modifie ni CAPTURE, ni anomalie, ni patrimoine.
+
+## Couche analytique de connaissance
+
+Le fichier de groupes sous ia/referentiel est indépendant du catalogue normatif de captation. La V2 embarque sa copie JSON, vérifiée hors runtime, et le module pur `src/execution/knowledgeCoverage.mjs` (types TypeScript déclarés dans `.d.mts`). Le moteur indexe les observations recevables de CURRENT, évalue chaque groupe au niveau de chaque objet compatible puis agrège les états. La vue `KnowledgeCoveragePage` reçoit ce résultat sans appels GitHub supplémentaires. La mobilisation historique reste indépendante. Aucun résultat de couverture n'est persisté, ni dans les CAPTURE, ni dans CURRENT. Les calculs sont reproductibles à référentiel et CURRENT identiques.
+
+L'export analytique utilise `knowledgeExport.mjs` : génération locale d'un classeur Office Open XML, sans dépendance de production supplémentaire. Les chaînes sont stockées comme textes explicites (pas de formule injectée), les tables sont filtrables, les en-têtes figés. Les valeurs d'observations et identifiants d'objets ne sont pas inclus. Les tableaux de la vue sont contraints au conteneur, avec défilement horizontal interne sur les petites largeurs.

@@ -49,6 +49,13 @@ normative_resources:
     - "ia/regles/07-finalisation-structure-validee.md"
     - "ia/regles/08-capture-current.md"
 
+# Ressources d'interprétation : hors exigences de captation et hors schémas de sortie.
+analytical_resources:
+  knowledge_groups:
+    path: "ia/referentiel/groupes-connaissance.yaml"
+    scope: "RESTITUTION_ONLY"
+    affects_capture: false
+
 principles:
   - "Une CAPTURE est immuable après émission et conserve les constats de l'itération, y compris les objets candidats et leurs données."
   - "CURRENT représente l'état consolidé courant du programme ; il n'est jamais l'historique exhaustif des sorties IA."

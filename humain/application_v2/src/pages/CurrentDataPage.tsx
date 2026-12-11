@@ -3,7 +3,10 @@ import type {CSSProperties} from 'react';
 import {AlertTriangle,ChevronDown,ChevronRight,Database,FileText,Funnel,Gauge,GitBranch,Link2,ListChecks,LoaderCircle,Search} from 'lucide-react';
 import {captureDataService,type Anomaly,type AttributeReference,type CurrentData,type Observation,type PatrimonialObject,type ProgrammeData} from '../services/captureDataService';
 
-type Tab='structure'|'observations'|'reference'|'anomalies'|'sources'|'relations';
+import knowledgeCatalog from '../referentiel/groupes-connaissance.json';
+import {calculateKnowledge} from '../execution/knowledgeCoverage.mjs';
+import {KnowledgeCoveragePage,formatKnowledgeRate} from './KnowledgeCoveragePage';
+type Tab='structure'|'observations'|'reference'|'knowledge'|'anomalies'|'sources'|'relations';
 type AttributeFilters={objectType:string;object:string;attribute:string;value:string;unit:string;source:string;confidence:string};
 type SourceFilters={id:string;filename:string;type:string;date:string;comment:string};
 type RelationFilters={id:string;type:string;source:string;target:string;evidence:string;confidence:string};
@@ -292,6 +295,8 @@ export function CurrentDataPage({programmeId:requestedProgrammeId}:{programmeId?
     };
   },[data,attributeReference,capturedAttributeIds]);
 
+  const knowledge=useMemo(()=>data&&attributeReference?calculateKnowledge(data.structure.objects,data.observations.observations,attributeReference.attributes,knowledgeCatalog):null,[data,attributeReference]);
+
   const referenceFamilies=useMemo(()=>{
     const attributes=attributeReference?.attributes||[];
     const named=uniqueValues(attributes.map(attribute=>attribute.family));
@@ -408,7 +413,10 @@ export function CurrentDataPage({programmeId:requestedProgrammeId}:{programmeId?
             <ListChecks/><span><b>{attributeCoverage.uniqueCaptured??'—'}</b><small>attributs uniques captés</small></span>
           </button>
           <button type="button" className={tab==='reference'?'is-active':''} onClick={()=>{setTab('reference');setReferenceStatus('all');setQuery('')}}>
-            <Gauge/><span><b>{attributeCoverage.coverage===null?'—':`${attributeCoverage.coverage.toFixed(1)} %`}</b><small>couverture du référentiel</small></span>
+            <Gauge/><span><b>{attributeCoverage.coverage===null?'—':`${attributeCoverage.coverage.toFixed(1)} %`}</b><small>mobilisation du référentiel</small></span>
+          </button>
+          <button type="button" className={tab==='knowledge'?'is-active':''} onClick={()=>{setTab('knowledge');setQuery('')}} title="Questions patrimoniales documentées ou absences établies, par groupe et objet">
+            <Gauge/><span><b>{formatKnowledgeRate(knowledge?.summary.coverage??null)}</b><small>couverture de la connaissance</small></span>
           </button>
         </div>
       </article>
@@ -428,8 +436,8 @@ export function CurrentDataPage({programmeId:requestedProgrammeId}:{programmeId?
       <div className="ariane-view-heading">
         <div>
           <p className="eyebrow">DONNÉES COURANTES</p>
-          <h2>{tab==='structure'?'Structure':tab==='observations'?'Observations captées':tab==='reference'?'Référentiel des attributs':tab==='anomalies'?'Anomalies':tab==='sources'?'Sources':'Relations'}</h2>
-          {tab==='reference'&&<p>{attributeCoverage.uniqueCaptured??0} attribut(s) capté(s) sur {attributeCoverage.total||0} · couverture {attributeCoverage.coverage===null?'—':`${attributeCoverage.coverage.toFixed(1)} %`}</p>}
+          <h2>{tab==='structure'?'Structure':tab==='observations'?'Observations captées':tab==='reference'?'Référentiel des attributs':tab==='knowledge'?'Couverture de la connaissance patrimoniale':tab==='anomalies'?'Anomalies':tab==='sources'?'Sources':'Relations'}</h2>
+          {tab==='reference'&&<p>{attributeCoverage.uniqueCaptured??0} attribut(s) capté(s) sur {attributeCoverage.total||0} · mobilisation {attributeCoverage.coverage===null?'—':`${attributeCoverage.coverage.toFixed(1)} %`}</p>}
         </div>
         {tab==='reference'&&<div className="ariane-reference-status-filter">
           <label>Statut
@@ -443,6 +451,8 @@ export function CurrentDataPage({programmeId:requestedProgrammeId}:{programmeId?
       </div>
 
       <label className="ariane-search"><Search/><input value={query} onChange={e=>setQuery(e.target.value)} placeholder={tab==='reference'?'Rechercher dans le référentiel…':'Rechercher dans la vue…'}/></label>
+
+      {tab==='knowledge'&&(knowledge&&attributeReference?<KnowledgeCoveragePage analysis={knowledge} attributes={attributeReference.attributes} query={query}/>:<p className="ariane-empty">Référentiel de connaissance indisponible.</p>)}
 
       {tab==='structure'&&<StructureTree objects={q?objects:data.structure.objects} data={data} onOpenAttributes={openObjectAttributes} onOpenAnomalies={openObjectAnomalies}/>}
 
