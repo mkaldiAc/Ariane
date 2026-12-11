@@ -99,7 +99,13 @@
 .ariane-evolution-proposal-actions .ariane-proposal-dismiss{background:white;color:#9e3333;border:1px solid #d5a5a5}
 .ariane-evolution-proposal-actions .ariane-proposal-dismiss:hover:not(:disabled){background:#fff0ee;color:#842020}
 .ariane-proposal-status{font-weight:600}
-.ariane-proposal-arbitration{display:grid;gap:6px;padding:8px 0 0;border-top:1px solid var(--border)}
+.ariane-proposal-arbitration{display:grid;gap:6px;padding:9px 12px;border-bottom:1px solid var(--border-strong);background:#fff;min-width:0}
+.ariane-proposal-arbitration-actions{display:flex;align-items:center;flex-wrap:wrap;gap:6px}
+.ariane-proposal-arbitration-actions .button{font-size:11px;min-height:32px;padding:6px 10px;max-width:100%;white-space:normal;overflow-wrap:anywhere}
+.ariane-proposal-arbitration small{color:var(--text-muted)}
+.ariane-proposal-arbitration p{margin:0}
+.ariane-proposal-arbitration p[role="alert"]{color:#7a4a00}
+@media(max-width:480px){.ariane-proposal-arbitration-actions .button{flex:1 1 auto}}
 .ariane-proposal-arbitration p,.ariane-proposal-arbitration small{font-size:11px;line-height:1.45;overflow-wrap:anywhere}
 .ariane-proposal-confirm-list{display:grid;gap:8px;padding:14px 18px;max-height:45vh;overflow:auto}
 .ariane-proposal-confirm-list>div{border:1px solid var(--border);border-radius:6px;padding:9px}

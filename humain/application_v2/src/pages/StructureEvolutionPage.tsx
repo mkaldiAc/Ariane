@@ -400,6 +400,16 @@ export function StructureEvolutionPage({programme,onBack,onChatLaunchError}:Prop
 
       <section className="panel ariane-evolution-zone ariane-evolution-available" onDragOver={event=>event.preventDefault()} onDrop={event=>onDrop('available',event)}>
         <header><div><GitBranch/><div><h2>Propositions et archives</h2><p>Ajouts · retraits · réintégrations · écarts documentaires</p></div></div><span>{availableCandidates.length+removedExisting.length+archivedAvailable.length+countProposals('A_TRAITER')}</span></header>
+        <div className="ariane-proposal-arbitration" role="group" aria-label="Suivi et enregistrement des arbitrages">
+              <small>{draftDecisions.length?`${draftDecisions.length} arbitrage(s) provisoire(s) à enregistrer dans CURRENT.`:'Aucun arbitrage provisoire.'}</small>
+          <div className="ariane-proposal-arbitration-actions">
+              <button type="button" className="button button-action" disabled={!draftDecisions.length||pendingConflict||refreshingProposals||staleStructure} onClick={()=>{setArbitrationApproved(false);setArbitrationOpen(true)}}>Enregistrer les arbitrages ({draftDecisions.length})</button>
+              <button type="button" className="button" disabled={refreshingProposals} title="Relire le suivi CURRENT et confirmer les décisions persistées dans GitHub" onClick={()=>void refreshProposals()}>{refreshingProposals?'Actualisation…':'Actualiser le suivi'}</button>
+              {draftDecisions.length>0&&<button type="button" className="button" onClick={()=>{setProposalDraft({});setProposalNotice('Arbitrages provisoires annulés.');}}>Annuler les arbitrages provisoires</button>}
+          </div>
+              {proposalNotice&&<p role="status">{proposalNotice}</p>}
+              {pendingConflict&&<p role="alert">Une proposition est aussi liée à un changement de structure préparé. Annulez l’arbitrage ou le changement concerné.</p>}
+        </div>
         <div className="ariane-evolution-list">
           <div className="ariane-evolution-proposals">
             <h3>Propositions issues des captations ({visibleProposals.length})</h3>
@@ -447,14 +457,7 @@ export function StructureEvolutionPage({programme,onBack,onChatLaunchError}:Prop
                 </div>}
               </div>;
             })}
-            <div className="ariane-proposal-arbitration">
-              <small>{draftDecisions.length} arbitrage(s) provisoire(s), à enregistrer dans CURRENT. Aucun changement de structure.</small>
-              <button type="button" className="button button-action" disabled={!draftDecisions.length||pendingConflict||refreshingProposals||staleStructure} onClick={()=>{setArbitrationApproved(false);setArbitrationOpen(true)}}>Enregistrer les arbitrages ({draftDecisions.length})</button>
-              <button type="button" className="button" disabled={refreshingProposals} onClick={()=>void refreshProposals()}>{refreshingProposals?'Actualisation…':'Actualiser le suivi'}</button>
-              {draftDecisions.length>0&&<button type="button" className="button" onClick={()=>{setProposalDraft({});setProposalNotice('Arbitrages provisoires annulés.');}}>Annuler les arbitrages provisoires</button>}
-              {proposalNotice&&<p role="status">{proposalNotice}</p>}
-              {pendingConflict&&<p role="alert">Une proposition est aussi liée à un changement de structure préparé. Annulez l’arbitrage ou le changement concerné.</p>}
-            </div>
+
           </div>
           <h3 className="ariane-zone-subtitle">Nouveaux objets candidats ({availableCandidates.length})</h3>
           {availableCandidates.map(candidate=><article key={candidate.object.object_id} draggable onDragStart={event=>dragStart(event,{kind:'candidate',objectId:candidate.object.object_id})}>
