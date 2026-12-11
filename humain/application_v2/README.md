@@ -140,3 +140,9 @@ npm run build
 La commande `npm run verify` regroupe ces trois contrôles. Le contrôle du référentiel nécessite que le dossier `ia/` de ce même dépôt soit disponible localement ; il n'est pas requis au démarrage du navigateur ou du conteneur. Le script ne synchronise jamais silencieusement des règles : toute divergence exige une correction validée du code et/ou de `ia/`.
 
 **Les nouvelles fonctions s'appliquent aux CAPTURE futures respectant ARIANE 1.5.0 ; les CAPTURE historiques ne sont jamais réécrites.**
+
+## Suivi des propositions dans CURRENT
+
+Le bouton « Supprimer » écarte une proposition de la liste à traiter, sans toucher à la CAPTURE ni à un objet. Les filtres À traiter, Traitées, Écartées et Toutes distinguent le suivi humain de la qualification documentaire. Une exclusion peut être annulée ou réouverte. Les arbitrages préparés restent provisoires jusqu'à l'exécution du prompt ARBITRER_PROPOSITIONS confirmé par l'humain, puis l'action « Actualiser le suivi ». En quittant l'écran avant persistance, les décisions provisoires sont perdues.
+
+Le suivi est persisté exclusivement dans current/propositions_structure.json du programme par le scénario extérieur explicitement demandé, sans nouvelle STR. Le front ne fait aucune écriture directe. Les anciennes CAPTURE restent compatibles et les propositions LEGACY gardent leur identifiant déterministe. Une nouvelle captation préserve les décisions existantes. VALIDER_STRUCTURE marque TRAITEE uniquement les propositions explicitement liées à des changements réellement appliqués. Les arbitrages provisoires doivent être enregistrés et confirmés par relecture ou annulés avant la validation d'une nouvelle STR. Les demandes d'arbitrage contiennent des identifiants, statuts et motifs, pas de copie des données sources.

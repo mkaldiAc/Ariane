@@ -1,0 +1,158 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Suivi consolidé des propositions structurelles",
+  "type": "object",
+  "required": [
+    "programme_id",
+    "proposals"
+  ],
+  "properties": {
+    "programme_id": {
+      "type": "string",
+      "minLength": 1
+    },
+    "proposals": {
+      "type": "array",
+      "items": {
+        "allOf": [
+          {
+            "$ref": "proposition-structure.schema.json"
+          },
+          {
+            "type": "object",
+            "required": [
+              "resolution_status",
+              "decision_history"
+            ],
+            "properties": {
+              "resolution_status": {
+                "enum": [
+                  "A_TRAITER",
+                  "TRAITEE",
+                  "ECARTEE"
+                ]
+              },
+              "decision_history": {
+                "type": "array",
+                "items": {
+                  "type": "object",
+                  "required": [
+                    "from_status",
+                    "to_status",
+                    "reason",
+                    "decided_at",
+                    "action"
+                  ],
+                  "properties": {
+                    "from_status": {
+                      "enum": [
+                        "A_TRAITER",
+                        "TRAITEE",
+                        "ECARTEE"
+                      ]
+                    },
+                    "to_status": {
+                      "enum": [
+                        "A_TRAITER",
+                        "TRAITEE",
+                        "ECARTEE"
+                      ]
+                    },
+                    "reason": {
+                      "type": "string",
+                      "minLength": 1
+                    },
+                    "decided_at": {
+                      "type": "string",
+                      "format": "date-time"
+                    },
+                    "action": {
+                      "enum": [
+                        "ARBITRER_PROPOSITIONS",
+                        "VALIDER_STRUCTURE"
+                      ]
+                    },
+                    "related_proposal_id": {
+                      "type": "string",
+                      "minLength": 1
+                    },
+                    "actor": {
+                      "type": "string",
+                      "minLength": 1
+                    },
+                    "structure_version": {
+                      "type": "string",
+                      "minLength": 1
+                    }
+                  },
+                  "allOf": [
+                    {
+                      "if": {
+                        "properties": {
+                          "action": {
+                            "const": "VALIDER_STRUCTURE"
+                          }
+                        }
+                      },
+                      "then": {
+                        "required": [
+                          "structure_version"
+                        ],
+                        "properties": {
+                          "from_status": {
+                            "const": "A_TRAITER"
+                          },
+                          "to_status": {
+                            "const": "TRAITEE"
+                          }
+                        }
+                      }
+                    },
+                    {
+                      "if": {
+                        "properties": {
+                          "action": {
+                            "const": "ARBITRER_PROPOSITIONS"
+                          }
+                        }
+                      },
+                      "then": {
+                        "oneOf": [
+                          {
+                            "properties": {
+                              "from_status": {
+                                "const": "A_TRAITER"
+                              },
+                              "to_status": {
+                                "const": "ECARTEE"
+                              }
+                            }
+                          },
+                          {
+                            "properties": {
+                              "from_status": {
+                                "const": "ECARTEE"
+                              },
+                              "to_status": {
+                                "const": "A_TRAITER"
+                              }
+                            }
+                          }
+                        ]
+                      }
+                    }
+                  ],
+                  "additionalProperties": false
+                }
+              },
+              "legacy": {
+                "type": "boolean"
+              }
+            }
+          }
+        ]
+      }
+    }
+  },
+  "additionalProperties": false
+}

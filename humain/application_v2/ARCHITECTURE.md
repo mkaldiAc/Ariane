@@ -74,3 +74,7 @@ Le retrait d'un objet de CURRENT ne détruit pas les données des CAPTURE ; leur
 - automatiser ce contrôle dans une chaîne CI avant publication ;
 - déployer l'authentification interne et la politique d'accès ;
 - envisager une orchestration API remplaçant le copier-coller des prompts.
+
+## Suivi humain des propositions
+
+Les propositions documentaires sont consolidées avec leur état opérationnel dans current/propositions_structure.json. La V2 superpose les décisions persistées aux constats historiques ; un fichier absent est compatible avec l'ancien format, mais toute autre erreur de lecture bloque le suivi. L'action indépendante ARBITRER_PROPOSITIONS est préparée par l'interface et exécutée uniquement après confirmation humaine ; elle ne crée pas de STR et ne modifie ni CAPTURE, ni anomalie, ni patrimoine.

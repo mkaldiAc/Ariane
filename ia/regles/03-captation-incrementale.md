@@ -82,4 +82,8 @@ Une CAPTURE incrémentale peut inclure `propositions_structure.json` conforme à
 
 `IDENTIFIEE` implique une identité documentée. Sinon, utiliser `A_QUALIFIER` et `object_id: null`. Un total de 21 places pour 22 objets validés ne prouve pas que `PST_SS_22` doit être retirée. La seule omission d'un objet dans un document n'est pas une preuve de retrait.
 
-La proposition conserve sa source et son ancre ; l'anomalie correspondante reste traçable. Une proposition ne modifie ni la structure validée ni sa projection CURRENT. Les nouvelles observations sur les objets toujours actifs restent éligibles à CURRENT ; celles d'objets archivés en attente de réintégration restent dans la CAPTURE. **Aucune évolution n'est appliquée sans validation humaine explicite.**
+La proposition conserve sa source et son ancre ; l'anomalie correspondante reste traçable. Une proposition ne modifie ni la structure validée ni sa projection structurelle CURRENT ; son constat peut alimenter le suivi des propositions. Les nouvelles observations sur les objets toujours actifs restent éligibles à CURRENT ; celles d'objets archivés en attente de réintégration restent dans la CAPTURE. **Aucune évolution n'est appliquée sans validation humaine explicite.**
+
+## Suivi CURRENT des propositions
+
+La consolidation des nouvelles propositions utilise le statut initial A_TRAITER et préserve chaque statut et historique humain existant selon la règle 08. Elle n'a aucun effet sur la structure validée.

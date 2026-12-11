@@ -1,5 +1,6 @@
 import {config} from '../config';
 import attributeSnapshot from '../referentiel/attributs-patrimoniaux.json';
+import {mergeProposalTracking} from '../execution/proposalTracking';
 
 export type CatalogProgram={programme_id:string;index_path:string};
 export type CaptureCatalog={schema_version:string;ariane_version:string;programmes:CatalogProgram[]};
@@ -159,6 +160,16 @@ export type StructureDetail={
   validation:ValidationData|null;
 };
 
+export type ProposalStatus='A_TRAITER'|'TRAITEE'|'ECARTEE';
+export type ProposalDecisionHistory={
+  from_status:ProposalStatus;to_status:ProposalStatus;reason:string;decided_at:string;
+  action:'ARBITRER_PROPOSITIONS'|'VALIDER_STRUCTURE';related_proposal_id?:string;
+  actor?:string;structure_version?:string;
+};
+export type ProposalArbitrationDecision={
+  proposal_id:string;capture_id:string;expected_status:'A_TRAITER'|'ECARTEE';
+  resolution_status:'A_TRAITER'|'ECARTEE';reason:string;related_proposal_id?:string;
+};
 export type StructureProposal={
   proposal_id:string;
   programme_id:string;
@@ -175,6 +186,8 @@ export type StructureProposal={
   description:string;
   evidence?:string|null;
   legacy?:boolean;
+  resolution_status?:ProposalStatus;
+  decision_history?:ProposalDecisionHistory[];
 };
 export type HistoricalObject={object:PatrimonialObject;structureVersions:string[]};
 
@@ -204,6 +217,15 @@ export type AttributeReference={
 };
 
 const base=config.captureDataBaseUrl.replace(/\/$/,'');
+const fetchOptionalJson=async<T>(path:string):Promise<T|null>=>{
+  const url=`${base}/${path.startsWith('/')?path.slice(1):path}?v=${Date.now()}`;
+  const response=await fetch(url,{cache:'no-store'});
+  if(response.status===404)return null;
+  if(!response.ok)throw new Error(`Impossible de charger ${path} (${response.status})`);
+  const result=await response.json();
+  if(!result||typeof result!=='object')throw new Error('Suivi CURRENT invalide : '+path);
+  return result as T;
+};
 const fetchJson=async<T>(path:string):Promise<T>=>{
   const url=`${base}/${(path.startsWith('/')?path.slice(1):path)}?v=${Date.now()}`;
   const response=await fetch(url,{cache:'no-store'});
@@ -375,7 +397,8 @@ export const captureDataService={
         });
       }
     }));
-    return proposals.sort((a,b)=>a.capture_id.localeCompare(b.capture_id,'fr')||a.proposal_id.localeCompare(b.proposal_id,'fr'));
+    const current=await fetchOptionalJson<{programme_id:string;proposals:StructureProposal[]}>(`${programme.index.current.path}/propositions_structure.json`);
+    return mergeProposalTracking(programme.index.programme_id,proposals,current,programme.index.captures.map(c=>c.capture_id));
   },
   loadValidation:(programmeId:string,structureVersion:string)=>fetchJson<ValidationData>(
     `programmes/${programmeId}/validations/${structureVersion}.json`

@@ -1,9 +1,10 @@
 import {useEffect,useMemo,useState,type DragEvent} from 'react';
 import {AlertTriangle,ArchiveRestore,ArrowLeft,ArrowRight,Check,Clipboard,ExternalLink,GitBranch,GripVertical,LoaderCircle,Move,RotateCcw,X} from 'lucide-react';
-import {buildStructureValidationPrompt} from '../execution/promptBuilders';
+import {buildStructureValidationPrompt,buildProposalArbitrationPrompt} from '../execution/promptBuilders';
 import {allowedParentTypes,buildValidatedChanges,canReparent,parentNeedsPhysicalVerification,validateStructure,type StructureChange} from '../execution/structureRules';
-import {captureDataService,type HistoricalObject,type PatrimonialObject,type ProgrammeData,type StructureCandidate,type StructureProposal} from '../services/captureDataService';
+import {captureDataService,type HistoricalObject,type PatrimonialObject,type ProgrammeData,type StructureCandidate,type StructureProposal,type ProposalStatus,type ProposalArbitrationDecision} from '../services/captureDataService';
 import {chatLaunchErrorMessage,clipboardErrorMessage,copyPromptAndMaybeOpenChat} from '../utils/promptActions';
+import {prepareProposalDecision} from '../execution/proposalTracking';
 import './StructureEvolutionPage.css';
 
 type Props={
@@ -30,6 +31,13 @@ export function StructureEvolutionPage({programme,onBack,onChatLaunchError}:Prop
   const [candidates,setCandidates]=useState<StructureCandidate[]>([]);
   const [historicalObjects,setHistoricalObjects]=useState<HistoricalObject[]>([]);
   const [proposals,setProposals]=useState<StructureProposal[]>([]);
+  const [proposalDraft,setProposalDraft]=useState<Record<string,ProposalArbitrationDecision>>({});
+  const [proposalFilter,setProposalFilter]=useState<ProposalStatus|'ALL'>('A_TRAITER');
+  const [arbitrationOpen,setArbitrationOpen]=useState(false);
+  const [arbitrationApproved,setArbitrationApproved]=useState(false);
+  const [proposalNotice,setProposalNotice]=useState<string|null>(null);
+  const [refreshingProposals,setRefreshingProposals]=useState(false);
+  const [staleStructure,setStaleStructure]=useState(false);
   const [reintegratedIds,setReintegratedIds]=useState<Set<string>>(new Set());
   const [parentOverrides,setParentOverrides]=useState<Record<string,string>>({});
   const [moveObjectId,setMoveObjectId]=useState<string|null>(null);
@@ -57,6 +65,7 @@ export function StructureEvolutionPage({programme,onBack,onChatLaunchError}:Prop
     setError(null);
     setAcceptedCandidateIds(new Set());
     setRemovedExistingIds(new Set());
+    setProposalDraft({});setProposalFilter('A_TRAITER');setArbitrationOpen(false);setArbitrationApproved(false);setProposalNotice(null);setStaleStructure(false);setApprovedProposalByObject({});setQualifiedProposalId('');
     setReintegratedIds(new Set());
     setParentOverrides({});
     setHumanApproved(false);
@@ -147,9 +156,10 @@ export function StructureEvolutionPage({programme,onBack,onChatLaunchError}:Prop
     setRemovedExistingIds(previous=>{const next=new Set(previous);next.delete(objectId);return next});
     setEditError(null);
   };
-  const reintegrateHistorical=(objectId:string)=>{
+  const reintegrateHistorical=(objectId:string,proposalId?:string)=>{
     if(!historicalById.has(objectId))return;
     setReintegratedIds(previous=>new Set(previous).add(objectId));
+    if(proposalId)setApprovedProposalByObject(previous=>({...previous,[objectId]:proposalId}));
     setEditError(null);
   };
   const removeHistorical=(objectId:string)=>{
@@ -169,10 +179,11 @@ export function StructureEvolutionPage({programme,onBack,onChatLaunchError}:Prop
     setEditError(null);
   };
 
-  const addCandidate=(objectId:string)=>{
+  const addCandidate=(objectId:string,proposalId?:string)=>{
     if(!candidatesById.has(objectId))return;
-    if(historicalById.has(objectId)){reintegrateHistorical(objectId);return}
+    if(historicalById.has(objectId)){reintegrateHistorical(objectId,proposalId);return}
     setAcceptedCandidateIds(previous=>new Set(previous).add(objectId));
+    if(proposalId)setApprovedProposalByObject(previous=>({...previous,[objectId]:proposalId}));
   };
 
   const removeCandidate=(objectId:string)=>{
@@ -229,7 +240,8 @@ export function StructureEvolutionPage({programme,onBack,onChatLaunchError}:Prop
     ...reinsertedIds.map(id=>({
       operation:'REINTEGRATION' as const,object_id:id,
       to_parent_object_id:targetObjects.find(object=>object.object_id===id)?.parent_object_id||null,
-      justification:parentOverrides[id]?humanJustification.trim():undefined
+      justification:parentOverrides[id]?humanJustification.trim():undefined,
+      source_proposal_ids:approvedProposalByObject[id]?[approvedProposalByObject[id]]:undefined
     })),
     ...changedParents.filter(object=>!acceptedCandidateIds.has(object.object_id)&&!reintegratedIds.has(object.object_id)).map(object=>({
       operation:'MODIFIER_PARENT' as const,object_id:object.object_id,
@@ -243,10 +255,54 @@ export function StructureEvolutionPage({programme,onBack,onChatLaunchError}:Prop
   ];
   const requestedChanges:string[]=[]; // Les changements exécutables sont exclusivement structurés.
   const hasChanges=changes.length>0;
+  const draftDecisions=Object.values(proposalDraft);
+  const proposalStatus=(p:StructureProposal):ProposalStatus=>proposalDraft[p.proposal_id]?.resolution_status||p.resolution_status||'A_TRAITER';
+  const visibleProposals=proposals.filter(p=>proposalFilter==='ALL'||proposalStatus(p)===proposalFilter);
+  const countProposals=(status:ProposalStatus)=>proposals.filter(p=>proposalStatus(p)===status).length;
+  const usedProposalIds=new Set(changes.flatMap(c=>c.source_proposal_ids||[]));
+  const pendingConflict=draftDecisions.some(d=>usedProposalIds.has(d.proposal_id));
+  const inactiveUsedProposal=proposals.some(p=>usedProposalIds.has(p.proposal_id)&&proposalStatus(p)!=='A_TRAITER');
+  const stageProposal=(p:StructureProposal,next:'A_TRAITER'|'ECARTEE')=>{
+    if(usedProposalIds.has(p.proposal_id)){
+      setProposalNotice('Annulez d’abord la modification de structure liée à cette proposition.');
+      return;
+    }
+    const decision=prepareProposalDecision(p,next,next==='ECARTEE'?'EXCLUSION_MANUELLE':'REOUVERTURE_MANUELLE');
+    setProposalDraft(previous=>{const copy={...previous};if(decision)copy[p.proposal_id]=decision;else delete copy[p.proposal_id];return copy});
+    if(qualifiedProposalId===p.proposal_id)setQualifiedProposalId('');
+    setArbitrationApproved(false);setProposalNotice(null);
+  };
+  const refreshProposals=async()=>{
+    setRefreshingProposals(true);setProposalNotice(null);
+    try{
+      const index=await captureDataService.loadProgrammeIndex(programme.catalog.index_path);
+      if(index.current.structure_version!==sourceStructureVersion){
+        setStaleStructure(true);
+        setProposalNotice('La structure CURRENT a changé. Revenez au programme et rechargez la page.');
+        return;
+      }
+      const refreshed=await captureDataService.loadStructureProposals({...programme,index});
+      setProposals(refreshed);
+      setProposalDraft(previous=>Object.fromEntries(Object.entries(previous).filter(([id,d])=>!refreshed.some(p=>p.proposal_id===id&&p.capture_id===d.capture_id&&p.resolution_status===d.resolution_status))));
+      setProposalNotice('Suivi CURRENT relu. Les décisions dont le statut est confirmé ne sont plus provisoires.');
+    }catch(e){setProposalNotice(e instanceof Error?e.message:String(e));}
+    finally{setRefreshingProposals(false);}
+  };
+  const copyArbitration=async(openChat:boolean)=>{
+    if(!arbitrationApproved||!draftDecisions.length||pendingConflict||staleStructure)return;
+    try{
+      const launch=await copyPromptAndMaybeOpenChat(buildProposalArbitrationPrompt({
+        programmeId:programme.index.programme_id,decisions:draftDecisions,humanApproved:arbitrationApproved
+      }),openChat);
+      setArbitrationOpen(false);setArbitrationApproved(false);
+      setProposalNotice('Prompt copié. Décisions provisoires jusqu’à exécution réussie et actualisation de CURRENT.');
+      onChatLaunchError(chatLaunchErrorMessage(launch));
+    }catch{setProposalNotice(clipboardErrorMessage());}
+  };
   const physicalWarnings=changedParents.filter(object=>
     parentNeedsPhysicalVerification(object.object_type,targetObjects.find(x=>x.object_id===object.parent_object_id)?.object_type||'')
   );
-  const canValidate=Boolean(sourceStructureVersion&&hasChanges&&structureIssues.length===0
+  const canValidate=Boolean(sourceStructureVersion&&hasChanges&&structureIssues.length===0&&!staleStructure&&!inactiveUsedProposal&&draftDecisions.length===0
     &&(!hasParentChanges||(physicalVerified&&humanJustification.trim().length>=12))
     &&(!removedIds.length||humanJustification.trim().length>=12));
 
@@ -343,31 +399,41 @@ export function StructureEvolutionPage({programme,onBack,onChatLaunchError}:Prop
       </section>
 
       <section className="panel ariane-evolution-zone ariane-evolution-available" onDragOver={event=>event.preventDefault()} onDrop={event=>onDrop('available',event)}>
-        <header><div><GitBranch/><div><h2>Propositions et archives</h2><p>Ajouts · retraits · réintégrations · écarts documentaires</p></div></div><span>{availableCandidates.length+removedExisting.length+archivedAvailable.length+proposals.length}</span></header>
+        <header><div><GitBranch/><div><h2>Propositions et archives</h2><p>Ajouts · retraits · réintégrations · écarts documentaires</p></div></div><span>{availableCandidates.length+removedExisting.length+archivedAvailable.length+countProposals('A_TRAITER')}</span></header>
         <div className="ariane-evolution-list">
-          {proposals.length>0&&<div className="ariane-evolution-proposals">
-            <h3>Propositions issues des captations ({proposals.length})</h3>
-            {proposals.map(proposal=>{
+          <div className="ariane-evolution-proposals">
+            <h3>Propositions issues des captations ({visibleProposals.length})</h3>
+            <div className="ariane-proposal-filters" role="group" aria-label="Filtrer les propositions">
+              {([['A_TRAITER','À traiter'],['TRAITEE','Traitées'],['ECARTEE','Écartées'],['ALL','Toutes']] as const).map(([status,label])=><button type="button" className="button" key={status} aria-pressed={proposalFilter===status} onClick={()=>setProposalFilter(status)}>{label} ({status==='ALL'?proposals.length:countProposals(status)})</button>)}
+            </div>
+            {visibleProposals.length===0&&<p className="ariane-evolution-empty">Aucune proposition dans ce filtre.</p>}
+            {visibleProposals.map(proposal=>{
               const target=proposal.object_id?targetObjects.find(object=>object.object_id===proposal.object_id):undefined;
               const archived=proposal.object_id?historicalById.get(proposal.object_id):undefined;
               const candidate=proposal.object_id?candidatesById.get(proposal.object_id):undefined;
-              const canRemove=proposal.operation==='RETRAIT'&&target&&proposal.qualification_status==='IDENTIFIEE';
+              const status=proposalStatus(proposal);
+              const actionable=status==='A_TRAITER'&&!proposalDraft[proposal.proposal_id]&&!staleStructure;
+              const canRemove=actionable&&proposal.operation==='RETRAIT'&&target&&proposal.qualification_status==='IDENTIFIEE';
               return <div key={proposal.proposal_id} className="ariane-evolution-proposal">
                 <b>{proposal.operation} · {proposal.qualification_status==='A_QUALIFIER'?'À qualifier':'Objet identifié'}</b>
                 <small>{proposal.capture_id}{proposal.legacy?' · Anomalie historique interprétée, non validée':''}</small>
+                <small className="ariane-proposal-status">{status==='A_TRAITER'?'À traiter':status==='ECARTEE'?'Écartée':'Traitée'}{proposalDraft[proposal.proposal_id]?' · décision provisoire':''}</small>
+                {proposal.decision_history?.length? <small>Dernière décision enregistrée : {proposal.decision_history.at(-1)?.reason} · {proposal.decision_history.at(-1)?.decided_at}</small>:null}
                 <p>{proposal.description}</p>
                 {proposal.object_id&&<code>{proposal.object_id}</code>}
                 <div className="ariane-evolution-proposal-actions">
                   {canRemove&&<button type="button" className="button" onClick={()=>removeExisting(proposal.object_id!,proposal.proposal_id)}>Proposer le retrait</button>}
-                  {proposal.operation==='AJOUT'&&candidate&&<button className="button" type="button" onClick={()=>addCandidate(candidate.object.object_id)}>Ajouter le candidat</button>}
-                  {proposal.operation==='REINTEGRATION'&&archived&&<button className="button" type="button" onClick={()=>reintegrateHistorical(archived.object.object_id)}>Réintégrer</button>}
-                  {proposal.operation==='MODIFIER_PARENT'&&target&&proposal.to_parent_object_id&&<button className="button" type="button" onClick={()=>updateParent(target.object_id,proposal.to_parent_object_id!,proposal.proposal_id)}>Appliquer le rattachement proposé</button>}
-                  {proposal.operation==='RETRAIT'&&proposal.qualification_status==='A_QUALIFIER'&&<button className="button" type="button" onClick={()=>{
+                  {actionable&&proposal.operation==='AJOUT'&&candidate&&<button className="button" type="button" onClick={()=>addCandidate(candidate.object.object_id,proposal.proposal_id)}>Ajouter le candidat</button>}
+                  {actionable&&proposal.operation==='REINTEGRATION'&&archived&&<button className="button" type="button" onClick={()=>reintegrateHistorical(archived.object.object_id,proposal.proposal_id)}>Réintégrer</button>}
+                  {actionable&&proposal.operation==='MODIFIER_PARENT'&&target&&proposal.to_parent_object_id&&<button className="button" type="button" onClick={()=>updateParent(target.object_id,proposal.to_parent_object_id!,proposal.proposal_id)}>Appliquer le rattachement proposé</button>}
+                  {actionable&&proposal.operation==='RETRAIT'&&proposal.qualification_status==='A_QUALIFIER'&&<button className="button" type="button" onClick={()=>{
                     setQualifiedProposalId(qualifiedProposalId===proposal.proposal_id?'':proposal.proposal_id);
                     setQualifiedObjectId('');
                   }}>Qualifier manuellement</button>}
+                  {status==='A_TRAITER'&&<button type="button" className="button ariane-proposal-dismiss" disabled={usedProposalIds.has(proposal.proposal_id)||staleStructure} title="Écarter cette proposition sans supprimer l’objet ni les preuves" onClick={()=>stageProposal(proposal,'ECARTEE')}>Supprimer</button>}
+                  {status==='ECARTEE'&&<button type="button" className="button" disabled={staleStructure} onClick={()=>stageProposal(proposal,'A_TRAITER')}>Réouvrir</button>}
                 </div>
-                {qualifiedProposalId===proposal.proposal_id&&<div className="ariane-qualify">
+                {actionable&&qualifiedProposalId===proposal.proposal_id&&<div className="ariane-qualify">
                   <label>Objet à retirer, identifié par l'humain
                     <select value={qualifiedObjectId} onChange={event=>setQualifiedObjectId(event.target.value)}>
                       <option value="">Sélectionner l'objet exact</option>
@@ -381,7 +447,15 @@ export function StructureEvolutionPage({programme,onBack,onChatLaunchError}:Prop
                 </div>}
               </div>;
             })}
-          </div>}
+            <div className="ariane-proposal-arbitration">
+              <small>{draftDecisions.length} arbitrage(s) provisoire(s), à enregistrer dans CURRENT. Aucun changement de structure.</small>
+              <button type="button" className="button button-action" disabled={!draftDecisions.length||pendingConflict||refreshingProposals||staleStructure} onClick={()=>{setArbitrationApproved(false);setArbitrationOpen(true)}}>Enregistrer les arbitrages ({draftDecisions.length})</button>
+              <button type="button" className="button" disabled={refreshingProposals} onClick={()=>void refreshProposals()}>{refreshingProposals?'Actualisation…':'Actualiser le suivi'}</button>
+              {draftDecisions.length>0&&<button type="button" className="button" onClick={()=>{setProposalDraft({});setProposalNotice('Arbitrages provisoires annulés.');}}>Annuler les arbitrages provisoires</button>}
+              {proposalNotice&&<p role="status">{proposalNotice}</p>}
+              {pendingConflict&&<p role="alert">Une proposition est aussi liée à un changement de structure préparé. Annulez l’arbitrage ou le changement concerné.</p>}
+            </div>
+          </div>
           <h3 className="ariane-zone-subtitle">Nouveaux objets candidats ({availableCandidates.length})</h3>
           {availableCandidates.map(candidate=><article key={candidate.object.object_id} draggable onDragStart={event=>dragStart(event,{kind:'candidate',objectId:candidate.object.object_id})}>
             <GripVertical/>
@@ -418,10 +492,25 @@ export function StructureEvolutionPage({programme,onBack,onChatLaunchError}:Prop
       {physicalWarnings.length>0&&<p className="ariane-evolution-warning">{physicalWarnings.length} objet(s) ont un parent qui n'est pas une CIR. Vérifiez qu'aucune circulation intérieure directement desservante n'est démontrable.</p>}
     </section>
     <footer className="panel ariane-evolution-footer">
-      <p>Les mouvements sont des décisions préparatoires. La structure reste inchangée jusqu'à confirmation explicite, puis exécution contrôlée du prompt.</p>
+      <p>Les mouvements sont des décisions préparatoires. La structure reste inchangée jusqu'à confirmation explicite, puis exécution contrôlée du prompt.{draftDecisions.length>0?' Enregistrez puis actualisez les arbitrages avant de valider la structure.':''}{inactiveUsedProposal?' Une proposition liée n’est plus à traiter : annulez ou réexaminez la modification.':''}{staleStructure?' Rechargez le programme : la structure a changé.':''}</p>
       <button className="button button-action" type="button" disabled={!canValidate} onClick={()=>{setHumanApproved(false);setConfirmOpen(true)}}><Check/>Valider les changements</button>
     </footer>
 
+
+    {arbitrationOpen&&<div className="ariane-evolution-modal-backdrop" role="presentation">
+      <section className="panel ariane-evolution-modal" role="dialog" aria-modal="true" aria-labelledby="ariane-proposal-confirm-title">
+        <header><div><h2 id="ariane-proposal-confirm-title">Confirmer les arbitrages de propositions</h2><p>Aucune nouvelle STR ni suppression de données historiques.</p></div><button type="button" className="icon-button" aria-label="Fermer" onClick={()=>setArbitrationOpen(false)}><X/></button></header>
+        <div className="ariane-proposal-confirm-list">
+          {draftDecisions.map(d=><div key={d.proposal_id}><b>{d.resolution_status==='ECARTEE'?'Écarter':'Réouvrir'} · {d.capture_id}</b><code>{d.proposal_id}</code><p>{proposals.find(p=>p.proposal_id===d.proposal_id)?.description}</p><label>Motif <input value={d.reason} onChange={event=>{setArbitrationApproved(false);setProposalDraft(previous=>({...previous,[d.proposal_id]:{...d,reason:event.target.value}}))}}/></label></div>)}
+        </div>
+        <label className="ariane-evolution-approval"><input type="checkbox" checked={arbitrationApproved} onChange={event=>setArbitrationApproved(event.target.checked)}/>Je confirme explicitement ces arbitrages humains, sans modifier la structure patrimoniale.</label>
+        {proposalNotice&&<p className="ariane-new-programme-warning" role="status">{proposalNotice}</p>}
+        <div className="ariane-evolution-modal-actions">
+          <button type="button" className="button button-action" disabled={!arbitrationApproved||pendingConflict||staleStructure||draftDecisions.some(d=>!d.reason.trim())} onClick={()=>void copyArbitration(false)}><Clipboard/>Copier le prompt</button>
+          <button type="button" className="button button-action" disabled={!arbitrationApproved||pendingConflict||staleStructure||draftDecisions.some(d=>!d.reason.trim())} onClick={()=>void copyArbitration(true)}><ExternalLink/>Copier et ouvrir ChatGPT</button>
+        </div>
+      </section>
+    </div>}
     {confirmOpen&&<div className="ariane-evolution-modal-backdrop" role="presentation">
       <section className="panel ariane-evolution-modal" role="dialog" aria-modal="true" aria-labelledby="ariane-evolution-confirm-title">
         <header><div><h2 id="ariane-evolution-confirm-title">Confirmer l’évolution de structure</h2><p>{sourceStructureVersion} → {targetStructureVersion}</p></div><button type="button" className="icon-button" aria-label="Fermer" onClick={()=>setConfirmOpen(false)}><X/></button></header>

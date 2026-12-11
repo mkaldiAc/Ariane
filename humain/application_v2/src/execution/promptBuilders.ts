@@ -1,5 +1,7 @@
 import type {StructureChange} from './structureRules';
 import {prompts} from '../content/prompts';
+import {validateProposalDecisions} from './proposalTracking';
+import type {ProposalArbitrationDecision} from '../services/captureDataService';
 
 export const normalizeArianeId=(value:string)=>value
   .normalize('NFD')
@@ -109,4 +111,15 @@ export const buildStructureValidationPrompt=({
     scenario,
     {documentsRequired:false}
   );
+};
+
+export const buildProposalArbitrationPrompt=({programmeId,decisions,humanApproved}:{
+  programmeId:string;
+  decisions:ProposalArbitrationDecision[];
+  humanApproved:boolean;
+})=>{
+  const checked=validateProposalDecisions(decisions,humanApproved);
+  if(!programmeId.trim())throw new Error('Programme obligatoire');
+  const request=JSON.stringify({action:'ARBITRER_PROPOSITIONS',human_approval:true,programme_id:programmeId,decisions:checked},null,2);
+  return buildStandaloneScenario('ARBITRER_PROPOSITIONS',request+'\n\n'+prompts.arbitrateProposals,{documentsRequired:false});
 };

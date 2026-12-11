@@ -11,7 +11,7 @@ principles:
   - "Le dépôt Ariane contient les règles ; Ariane_capture_data contient uniquement les résultats et index de captation."
   - "Une CAPTURE stockée est immuable : aucun fichier sous captures/<capture_id>/ ne peut être réécrit après son commit initial."
   - "Les répertoires structures/ sont append-only : une STR validée n'est jamais réécrite."
-  - "Le répertoire current/ est une projection mutable et peut être mis à jour par une captation incrémentale ou par VALIDER_STRUCTURE."
+  - "CURRENT est mutable. Les décisions humaines de suivi des propositions sont préservées à chaque consolidation."
   - "catalog.json et les index de programme sont des index techniques mutables."
   - "Un chemin existant de CAPTURE ne doit jamais être écrasé. En cas de collision de capture_id, l'exécution s'arrête."
   - "L'IA peut créer les répertoires nécessaires uniquement dans mkaldiAc/Ariane_capture_data."
@@ -39,6 +39,7 @@ structure_files:
   structure: "structure.json"
 
 current_files:
+  propositions_structure: "propositions_structure.json"
   structure: "structure.json"
   sources: "sources.json"
   observations: "observations.json"
@@ -46,6 +47,10 @@ current_files:
   anomalies: "anomalies.json"
 
 json_shapes:
+  current_structure_proposals:
+    required_root_fields: [programme_id, proposals]
+    collection_field: "proposals"
+    schema: "ia/schemas/current-structure-proposals.schema.json"
   sources:
     required_root_fields: [programme_id, capture_id, sources]
     collection_field: "sources"
@@ -112,6 +117,7 @@ write_sequence:
     - "Vérifier que le chemin de CAPTURE cible n'existe pas."
     - "Créer la nouvelle CAPTURE immuable."
     - "Conserver les propositions de structure éventuelles dans la CAPTURE sans modifier la STR validée."
+    - "Consolider les propositions nouvelles dans CURRENT avec A_TRAITER et préserver les statuts et historiques déjà enregistrés."
     - "Mettre à jour CURRENT uniquement avec les données structurellement rattachables."
     - "Mettre à jour l'index du programme et catalog.json."
     - "Committer les écritures."
@@ -120,9 +126,18 @@ write_sequence:
     - "Contrôler toutes les opérations humaines structurées contre le référentiel et préparer atomiquement la nouvelle STR et CURRENT."
     - "Retirer de CURRENT les données devenues non rattachables ; restaurer depuis toutes les CAPTURE les données des objets réintégrés."
     - "Mettre à jour CURRENT conformément à VALIDER_STRUCTURE."
+    - "Marquer TRAITEE uniquement les propositions explicitement référencées par les opérations validées et effectivement appliquées."
     - "Créer une trace dans validations/ sans modifier les CAPTURE."
     - "Mettre à jour l'index du programme et catalog.json."
     - "Committer les écritures."
+
+  arbitrate_proposals:
+    - "Précondition : demande ARBITRER_PROPOSITIONS conforme au schéma et approuvée explicitement par un humain."
+    - "Contrôle des identités, des sources, des transitions et des statuts attendus sur la dernière version de CURRENT."
+    - "Seule sortie mutable : current/propositions_structure.json ; historique des décisions conservé et complété."
+    - "Aucun effet sur les CAPTURE, STR, objets, relations, observations ou anomalies."
+    - "Écriture atomique ; en cas de conflit, aucune écriture partielle."
+    - "Résultat : identifiants, nouveaux statuts et référence du commit."
 
 front_consumption:
   base_url_default: "https://raw.githubusercontent.com/mkaldiAc/Ariane_capture_data/main"

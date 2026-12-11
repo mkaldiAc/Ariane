@@ -37,6 +37,8 @@ normative_resources:
   execution: "ia/instructions/EXECUTION.md"
   capture_storage: "ia/contracts/capture-storage.yaml"
   structure_proposals_schema: "ia/schemas/proposition-structure.schema.json"
+  current_structure_proposals_schema: "ia/schemas/current-structure-proposals.schema.json"
+  proposal_arbitration_schema: "ia/schemas/proposal-arbitration-request.schema.json"
   rules:
     - "ia/regles/01-structure-patrimoniale.md"
     - "ia/regles/02-captation-attributs.md"
@@ -86,6 +88,16 @@ structure_validation:
   request_schema: "ia/schemas/structure-finalization-request.schema.json"
   rule: "ia/regles/07-finalisation-structure-validee.md"
   missing_field_behavior: "DO_NOT_VALIDATE"
+
+proposal_arbitration:
+  canonical_action: "ARBITRER_PROPOSITIONS"
+  human_approval_required: true
+  required_user_supplied_fields: [action, human_approval, programme_id, decisions]
+  request_schema: "ia/schemas/proposal-arbitration-request.schema.json"
+  current_file: "propositions_structure.json"
+  may_modify_validated_structure: false
+  allowed_statuses: [A_TRAITER, TRAITEE, ECARTEE]
+  missing_field_behavior: "DO_NOT_ARBITRATE"
 
 capture_current:
   capture_immutable: true

@@ -133,3 +133,7 @@ Chaque opération est contrôlée contre `ia/schemas/structure-finalization-requ
 ### Projection CURRENT
 
 Après validation, reconstruire les données structurellement rattachables de CURRENT à partir des CAPTURE immuables sur la structure cible : exclure les observations des objets retirés et les relations dont les objets ne sont plus tous présents ; restaurer celles redevenues éligibles, dédupliquées par identifiant, sans changement de valeur ni de provenance. Maintenir les sources cumulées et le suivi opérationnel des anomalies. Inscrire les opérations et objets concernés dans `validations/STR-xxx.json`.
+
+## Suivi des propositions traitées
+
+Le statut TRAITEE est réservé aux propositions A_TRAITER explicitement référencées dans source_proposal_ids par une opération approuvée et réellement appliquée. La provenance et la correspondance avec l'opération sont contrôlées avant publication. Le suivi et sa trace sont mis à jour dans le même commit ; les autres décisions restent intactes. Le mécanisme de suivi ne permet aucune modification autonome de structure.

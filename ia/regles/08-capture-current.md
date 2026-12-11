@@ -101,7 +101,7 @@ Une donnée captée n'est jamais perdue parce qu'elle n'est pas encore intégrab
 
 ## 11. Réversibilité et changements de parent — 1.5.0
 
-Une décision humaine explicite `VALIDER_STRUCTURE` peut approuver AJOUT, RETRAIT, MODIFIER_PARENT ou REINTEGRATION. Une proposition documentaire non approuvée ne modifie jamais la STR ni CURRENT.
+Une décision humaine explicite `VALIDER_STRUCTURE` peut approuver AJOUT, RETRAIT, MODIFIER_PARENT ou REINTEGRATION. Une proposition documentaire non approuvée ne modifie jamais la STR ni la structure CURRENT ; seul son constat est consolidable dans le suivi des propositions.
 
 - RETRAIT : l'objet sort de la nouvelle structure active ; ses observations et relations restent **intactes dans toutes les CAPTURE** et les anciennes STR. CURRENT ne contient plus ses observations ou relations non rattachables.
 - REINTEGRATION : l'objet historique revient avec exactement le même `object_id` ; ses données sont rendues éligibles en reparcourant **toutes les CAPTURE**, même celles réalisées pendant son absence.
@@ -111,3 +111,23 @@ Une décision humaine explicite `VALIDER_STRUCTURE` peut approuver AJOUT, RETRAI
 Les propositions `A_QUALIFIER` ne sont pas des retraits d'objets identifiés. Une anomalie peut coexister avec une proposition, sans conférer à l'IA un pouvoir d'arbitrage.
 
 Toute validation est logiquement atomique : impossible d'enregistrer une STR cible sans CURRENT compatible ; aucune écriture partielle ni modification de CAPTURE passée.
+
+## 12. Suivi humain des propositions structurelles
+
+Les constats de `captures/<capture_id>/propositions_structure.json` sont immuables. `current/propositions_structure.json` consolide leurs copies documentaires et le suivi humain selon `ia/schemas/current-structure-proposals.schema.json`. Les identifiants de proposition sont uniques au sein du programme ; chaque entrée conserve son identifiant, sa CAPTURE et sa provenance.
+
+- A_TRAITER : statut initial.
+- ECARTEE : exclusion humaine, notamment pour redondance, sans retrait d'objet.
+- TRAITEE : proposition explicitement référencée par une opération de structure approuvée et effectivement appliquée.
+
+Le statut de suivi est indépendant du statut de qualification documentaire. Chaque transition ajoute une entrée à decision_history (ancien/nouveau statut, motif fourni, date UTC réelle, action et, pour TRAITEE, STR cible). Une éventuelle proposition liée ou identité humaine n'est renseignée que si connue et fournie.
+
+La consolidation part du suivi CURRENT existant et des CAPTURE immuables. Les nouvelles propositions sont ajoutées avec A_TRAITER ; les statuts et historiques existants restent inchangés. Chaque nouvelle preuve documentaire conserve sa propre identité ; aucune fusion ou clôture automatique sur la base de similitudes. Seule l'absence confirmée du fichier CURRENT autorise son initialisation ; une erreur de lecture ou un contenu invalide constitue un blocage.
+
+Pour les CAPTURE antérieures sans proposition native, une anomalie INCOHERENCE_STRUCTURE peut donner lieu à un écart de quantité à qualifier, de clé déterministe LEGACY_<capture_id>_<anomaly_id>. Le constat reprend la description, la source et l'anomalie d'origine. Une comparaison documentaire démontrée entre quantité constatée et quantité validée distingue un retrait (quantité inférieure) d'un ajout (quantité supérieure). Aucun object_id cible n'est déduit d'un simple écart. La matérialisation d'une proposition historique dans CURRENT nécessite la vérification de sa provenance et de cette comparaison ; un constat incertain ne doit pas être inventé. Les entrées historiques déjà matérialisées conservent leur identité.
+
+ARBITRER_PROPOSITIONS accepte exclusivement les transitions A_TRAITER vers ECARTEE et ECARTEE vers A_TRAITER. Une décision humaine explicite identifie chaque proposition et sa CAPTURE et fournit le statut attendu, le statut demandé et le motif. Les statuts sont vérifiés sur la dernière version de CURRENT avant toute écriture ; conflit, doublon, proposition inconnue ou transition interdite bloquent le lot entier. Le seul fichier modifiable est current/propositions_structure.json. Une exclusion est un arbitrage de visibilité et de suivi, jamais une suppression patrimoniale, documentaire ou d'anomalie.
+
+VALIDER_STRUCTURE reste le seul mécanisme d'évolution de structure. Une proposition A_TRAITER explicitement liée à une opération validée et effectivement appliquée devient TRAITEE dans le même commit ; une proposition ECARTEE doit être réouverte avant d'être utilisée. Aucune autre proposition n'est automatiquement clôturée. Les décisions humaines existantes sont conservées.
+
+L'application est en lecture seule : copier un prompt ne constitue pas un enregistrement. La persistance est confirmée par la réussite du scénario explicitement demandé, puis la relecture du suivi CURRENT.

@@ -91,3 +91,18 @@
   .ariane-evolution-changes{grid-template-columns:1fr}
   .ariane-evolution-zone .ariane-evolution-list article{gap:5px}
 }
+
+/* Suivi indépendant des propositions */
+.ariane-proposal-filters{display:flex;flex-wrap:wrap;gap:5px}
+.ariane-proposal-filters .button{font-size:11px;min-height:28px;padding:5px 8px}
+.ariane-proposal-filters .button[aria-pressed=true]{background:var(--blue-900);color:white;border-color:var(--blue-900)}
+.ariane-evolution-proposal-actions .ariane-proposal-dismiss{background:white;color:#9e3333;border:1px solid #d5a5a5}
+.ariane-evolution-proposal-actions .ariane-proposal-dismiss:hover:not(:disabled){background:#fff0ee;color:#842020}
+.ariane-proposal-status{font-weight:600}
+.ariane-proposal-arbitration{display:grid;gap:6px;padding:8px 0 0;border-top:1px solid var(--border)}
+.ariane-proposal-arbitration p,.ariane-proposal-arbitration small{font-size:11px;line-height:1.45;overflow-wrap:anywhere}
+.ariane-proposal-confirm-list{display:grid;gap:8px;padding:14px 18px;max-height:45vh;overflow:auto}
+.ariane-proposal-confirm-list>div{border:1px solid var(--border);border-radius:6px;padding:9px}
+.ariane-proposal-confirm-list code,.ariane-proposal-confirm-list p{display:block;font-size:12px;overflow-wrap:anywhere;margin:3px 0}
+.ariane-proposal-confirm-list label{display:grid;gap:4px;font-size:12px}
+.ariane-proposal-confirm-list input{padding:7px;border:1px solid var(--border);border-radius:4px;width:100%;box-sizing:border-box}

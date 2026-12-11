@@ -63,6 +63,7 @@ Si un objet historiquement retiré est identifié dans les archives STR, propose
 Ne modifie jamais la STR validée, même si une proposition te paraît certaine.
 Si un objet absent est démontré, conserve-le comme CANDIDAT_STRUCTURE avec ses observations et relations EN_ATTENTE_RATTACHEMENT_STRUCTUREL et l'anomalie OBJET_STRUCTURE_ABSENT.
 Ne le promeus jamais dans CURRENT pendant cette captation.
+Consolide les nouvelles propositions dans current/propositions_structure.json avec A_TRAITER ; préserve chaque statut et historique humain existant selon la règle 08.
 Mets à jour CURRENT uniquement avec les données autorisées, puis les index techniques.
 Committe les écritures et retourne un bilan ainsi que le commit Git.`,
 
@@ -85,7 +86,10 @@ Refuse toute modification non conforme ou non explicitement approuvée sans écr
 Crée la nouvelle STR sans modifier les CAPTURE.
 Promeus vers CURRENT uniquement les observations et relations déjà captées qui deviennent rattachables, sans recapture ni changement d'identifiant.
 Mets à jour dans CURRENT l'état des anomalies concernées.
+Marque TRAITEE uniquement les propositions explicitement référencées par les changements réellement appliqués, après contrôle de leur provenance et de leur état A_TRAITER. Préserve toutes les autres décisions et les historiques. Si une proposition historique est référencée, vérifie son anomalie source avant de la matérialiser.
 Archive la nouvelle STR, crée la trace de validation, mets à jour les index et committe les écritures.`,
+
+arbitrateProposals:`L'action ARBITRER_PROPOSITIONS est définie par le référentiel normatif sur main : schéma de demande, règle 08 et contrat de stockage. Elle porte uniquement sur les identifiants de propositions explicitement arbitrés par l'humain. La vérification inclut les CAPTURE sources, la provenance des propositions historiques LEGACY, les statuts attendus et les transitions autorisées. Le résultat attendu est le suivi horodaté dans current/propositions_structure.json ; aucune autre donnée ni version de structure n'est modifiée. Le bilan identifie les décisions persistées et le commit. Tout conflit ou impossibilité de contrôle bloque le lot.`,
 
 audit:`Réalise un audit ARIANE en lecture seule sur mkaldiAc/Ariane_capture_data :
 - CAPTURE immuables ;
@@ -95,7 +99,8 @@ audit:`Réalise un audit ARIANE en lecture seule sur mkaldiAc/Ariane_capture_dat
 - aucune donnée EN_ATTENTE_RATTACHEMENT_STRUCTUREL dans CURRENT ;
 - identifiants préservés lors des promotions, retraits, déplacements et réintégrations ;
 - CURRENT sans observation ni relation associée à des objets hors STR active ;
-- propositions_structure.json immuables et jamais appliquées par une captation ;
+- propositions_structure.json des CAPTURE immuables et jamais appliquées par une captation ;
+- suivi CURRENT des propositions conservé sans réinitialisation des décisions humaines ;
 - sources cumulées ;
 - anomalies historiques inchangées ;
 - aucune STR créée sans VALIDER_STRUCTURE ;

@@ -178,3 +178,7 @@ Les captations incrémentales conservent dans `propositions_structure.json` les 
 Un retrait validé sort l'objet de CURRENT sans effacer les CAPTURE et STR historiques. Une réintégration reprend le même `object_id` et restaure les observations éligibles de toutes les CAPTURE. Les décisions humaines explicites `VALIDER_STRUCTURE` peuvent porter des opérations `changes` structurées.
 
 **Source normative unique :** le dossier `ia/` de la branche `main`, sans versions historiques sélectionnables par l'application ou les prompts.
+
+## Arbitrage des propositions
+
+Le suivi humain des propositions documentaires est consolidé dans current/propositions_structure.json, indépendamment de la CAPTURE immuable. ARBITRER_PROPOSITIONS est une action humaine explicite d'exclusion ou de réouverture, sans nouvelle STR. Le contrat de stockage, la règle 08 et les schémas dédiés en définissent le périmètre. VALIDER_STRUCTURE reste le seul mécanisme d'évolution structurelle.
