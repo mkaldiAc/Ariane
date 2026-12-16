@@ -1,6 +1,6 @@
 # ARIANE — Règles IA de captation attributaire
 
-Version : 1.4.0
+Version : 1.4.1
 
 ## Principe
 
@@ -29,6 +29,15 @@ Chaque observation doit porter au minimum :
 - Toute observation d'un objet candidat porte `structural_binding_status = EN_ATTENTE_RATTACHEMENT_STRUCTUREL`.
 - Une observation en attente reste dans la CAPTURE et ne peut pas entrer dans `CURRENT` avant validation explicite de l'objet par `VALIDER_STRUCTURE`.
 - Ne jamais rattacher artificiellement une donnée d'un objet candidat à un objet existant pour contourner cette règle.
+
+## Entreprises de travaux
+
+- Les attributs `entreprise_*` sont autorisés sur `PRG` et `BAT` selon le périmètre démontré par la source.
+- Rattacher au `PRG` les entreprises identifiées à l'échelle du programme sans ventilation fiable par bâtiment.
+- Rattacher au `BAT` lorsque le bâtiment concerné est identifié ; si plusieurs bâtiments sont explicitement concernés, produire une observation par bâtiment concerné.
+- Ne jamais propager automatiquement une valeur du `PRG` vers les `BAT`, ni créer une observation agrégée au `PRG` sans preuve de ce périmètre.
+- Si aucun périmètre autorisé ne peut être démontré, produire une anomalie `RATTACHEMENT_AMBIGU`.
+- Cette règle ne modifie pas les types autorisés des attributs `assurance_entreprise_*`.
 
 ## Règle stricte — `repere_source`
 

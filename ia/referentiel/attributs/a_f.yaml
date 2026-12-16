@@ -1,4 +1,4 @@
-version: "1.3.2"
+version: "1.3.4"
 project: "ARIANE"
 group: "a_f"
 attributes:
@@ -406,121 +406,121 @@ attributes:
     historical_ids: [ATT-0289]
   entreprise_ascenseur:
     label: "Entreprise ascenseur"
-    objects: [BAT]
+    objects: [BAT, PRG]
     data_type: "Texte"
     unit: "Sans unité"
     historical_ids: [ATT-0258]
   entreprise_charpente:
     label: "Entreprise charpente"
-    objects: [BAT]
+    objects: [BAT, PRG]
     data_type: "Texte"
     unit: "Sans unité"
     historical_ids: [ATT-0247]
   entreprise_cloisons:
     label: "Entreprise cloisons"
-    objects: [BAT]
+    objects: [BAT, PRG]
     data_type: "Texte"
     unit: "Sans unité"
     historical_ids: [ATT-0255]
   entreprise_couverture:
     label: "Entreprise couverture"
-    objects: [BAT]
+    objects: [BAT, PRG]
     data_type: "Texte"
     unit: "Sans unité"
     historical_ids: [ATT-0248]
   entreprise_electricite_cfa:
     label: "Entreprise électricité CFA"
-    objects: [BAT]
+    objects: [BAT, PRG]
     data_type: "Texte"
     unit: "Sans unité"
     historical_ids: [ATT-0262]
   entreprise_electricite_cfo:
     label: "Entreprise électricité CFO"
-    objects: [BAT]
+    objects: [BAT, PRG]
     data_type: "Texte"
     unit: "Sans unité"
     historical_ids: [ATT-0261]
   entreprise_espaces_verts:
     label: "Entreprise espaces verts"
-    objects: [BAT]
+    objects: [BAT, PRG]
     data_type: "Texte"
     unit: "Sans unité"
     historical_ids: [ATT-0259]
   entreprise_etancheite:
     label: "Entreprise étanchéité"
-    objects: [BAT]
+    objects: [BAT, PRG]
     data_type: "Texte"
     unit: "Sans unité"
     historical_ids: [ATT-0249]
   entreprise_generale:
     label: "Entreprise generale"
-    objects: [BAT]
+    objects: [BAT, PRG]
     data_type: "Texte"
     unit: "Sans unité"
     historical_ids: [ATT-0243]
   entreprise_go:
     label: "Entreprise go"
-    objects: [BAT]
+    objects: [BAT, PRG]
     data_type: "Texte"
     unit: "Sans unité"
     historical_ids: [ATT-0244]
   entreprise_menuiseries_exterieures:
     label: "Entreprise menuiseries extérieures"
-    objects: [BAT]
+    objects: [BAT, PRG]
     data_type: "Texte"
     unit: "Sans unité"
     historical_ids: [ATT-0251]
   entreprise_menuiseries_interieures:
     label: "Entreprise menuiseries intérieures"
-    objects: [BAT]
+    objects: [BAT, PRG]
     data_type: "Texte"
     unit: "Sans unité"
     historical_ids: [ATT-0252]
   entreprise_peinture:
     label: "Entreprise peinture"
-    objects: [BAT]
+    objects: [BAT, PRG]
     data_type: "Texte"
     unit: "Sans unité"
     historical_ids: [ATT-0257]
   entreprise_plomberie:
     label: "Entreprise plomberie"
-    objects: [BAT]
+    objects: [BAT, PRG]
     data_type: "Texte"
     unit: "Sans unité"
     historical_ids: [ATT-0260]
   entreprise_porte_automatique:
     label: "Entreprise porte automatique"
-    objects: [BAT]
+    objects: [BAT, PRG]
     data_type: "Texte"
     unit: "Sans unité"
     historical_ids: [ATT-0254]
   entreprise_ravalement:
     label: "Entreprise ravalement"
-    objects: [BAT]
+    objects: [BAT, PRG]
     data_type: "Texte"
     unit: "Sans unité"
     historical_ids: [ATT-0250]
   entreprise_revetement_sol_faience:
     label: "Entreprise revetement sol faience"
-    objects: [BAT]
+    objects: [BAT, PRG]
     data_type: "Texte"
     unit: "Sans unité"
     historical_ids: [ATT-0256]
   entreprise_serrurerie:
     label: "Entreprise serrurerie"
-    objects: [BAT]
+    objects: [BAT, PRG]
     data_type: "Texte"
     unit: "Sans unité"
     historical_ids: [ATT-0253]
   entreprise_terrassement:
     label: "Entreprise terrassement"
-    objects: [BAT]
+    objects: [BAT, PRG]
     data_type: "Texte"
     unit: "Sans unité"
     historical_ids: [ATT-0245]
   entreprise_vrd:
     label: "Entreprise vrd"
-    objects: [BAT]
+    objects: [BAT, PRG]
     data_type: "Texte"
     unit: "Sans unité"
     historical_ids: [ATT-0246]
