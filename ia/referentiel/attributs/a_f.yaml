@@ -1,4 +1,4 @@
-version: "1.3.4"
+version: "1.3.5"
 project: "ARIANE"
 group: "a_f"
 attributes:
@@ -52,121 +52,121 @@ attributes:
     historical_ids: [ATT-0058]
   assurance_entreprise_ascenseur:
     label: "Assurance entreprise ascenseur"
-    objects: [BAT]
+    objects: [BAT, PRG]
     data_type: "Texte"
     unit: "Sans unité"
     historical_ids: [ATT-0048]
   assurance_entreprise_charpente:
     label: "Assurance entreprise charpente"
-    objects: [BAT]
+    objects: [BAT, PRG]
     data_type: "Texte"
     unit: "Sans unité"
     historical_ids: [ATT-0037]
   assurance_entreprise_cloisons:
     label: "Assurance entreprise cloisons"
-    objects: [BAT]
+    objects: [BAT, PRG]
     data_type: "Texte"
     unit: "Sans unité"
     historical_ids: [ATT-0045]
   assurance_entreprise_couverture:
     label: "Assurance entreprise couverture"
-    objects: [BAT]
+    objects: [BAT, PRG]
     data_type: "Texte"
     unit: "Sans unité"
     historical_ids: [ATT-0038]
   assurance_entreprise_electricite_cfa:
     label: "Assurance entreprise électricité CFA"
-    objects: [BAT]
+    objects: [BAT, PRG]
     data_type: "Texte"
     unit: "Sans unité"
     historical_ids: [ATT-0052]
   assurance_entreprise_electricite_cfo:
     label: "Assurance entreprise électricité CFO"
-    objects: [BAT]
+    objects: [BAT, PRG]
     data_type: "Texte"
     unit: "Sans unité"
     historical_ids: [ATT-0051]
   assurance_entreprise_espaces_verts:
     label: "Assurance entreprise espaces verts"
-    objects: [BAT]
+    objects: [BAT, PRG]
     data_type: "Texte"
     unit: "Sans unité"
     historical_ids: [ATT-0049]
   assurance_entreprise_etancheite:
     label: "Assurance entreprise étanchéité"
-    objects: [BAT]
+    objects: [BAT, PRG]
     data_type: "Texte"
     unit: "Sans unité"
     historical_ids: [ATT-0039]
   assurance_entreprise_generale:
     label: "Assurance entreprise generale"
-    objects: [BAT]
+    objects: [BAT, PRG]
     data_type: "Texte"
     unit: "Sans unité"
     historical_ids: [ATT-0033]
   assurance_entreprise_go:
     label: "Assurance entreprise go"
-    objects: [BAT]
+    objects: [BAT, PRG]
     data_type: "Texte"
     unit: "Sans unité"
     historical_ids: [ATT-0034]
   assurance_entreprise_menuiseries_exterieures:
     label: "Assurance entreprise menuiseries extérieures"
-    objects: [BAT]
+    objects: [BAT, PRG]
     data_type: "Texte"
     unit: "Sans unité"
     historical_ids: [ATT-0041]
   assurance_entreprise_menuiseries_interieures:
     label: "Assurance entreprise menuiseries intérieures"
-    objects: [BAT]
+    objects: [BAT, PRG]
     data_type: "Texte"
     unit: "Sans unité"
     historical_ids: [ATT-0042]
   assurance_entreprise_peinture:
     label: "Assurance entreprise peinture"
-    objects: [BAT]
+    objects: [BAT, PRG]
     data_type: "Texte"
     unit: "Sans unité"
     historical_ids: [ATT-0047]
   assurance_entreprise_plomberie:
     label: "Assurance entreprise plomberie"
-    objects: [BAT]
+    objects: [BAT, PRG]
     data_type: "Texte"
     unit: "Sans unité"
     historical_ids: [ATT-0050]
   assurance_entreprise_porte_automatique:
     label: "Assurance entreprise porte automatique"
-    objects: [BAT]
+    objects: [BAT, PRG]
     data_type: "Texte"
     unit: "Sans unité"
     historical_ids: [ATT-0044]
   assurance_entreprise_ravalement:
     label: "Assurance entreprise ravalement"
-    objects: [BAT]
+    objects: [BAT, PRG]
     data_type: "Texte"
     unit: "Sans unité"
     historical_ids: [ATT-0040]
   assurance_entreprise_revetement_sol_faience:
     label: "Assurance entreprise revetement sol faience"
-    objects: [BAT]
+    objects: [BAT, PRG]
     data_type: "Texte"
     unit: "Sans unité"
     historical_ids: [ATT-0046]
   assurance_entreprise_serrurerie:
     label: "Assurance entreprise serrurerie"
-    objects: [BAT]
+    objects: [BAT, PRG]
     data_type: "Texte"
     unit: "Sans unité"
     historical_ids: [ATT-0043]
   assurance_entreprise_terrassement:
     label: "Assurance entreprise terrassement"
-    objects: [BAT]
+    objects: [BAT, PRG]
     data_type: "Texte"
     unit: "Sans unité"
     historical_ids: [ATT-0035]
   assurance_entreprise_vrd:
     label: "Assurance entreprise vrd"
-    objects: [BAT]
+    objects: [BAT, PRG]
     data_type: "Texte"
     unit: "Sans unité"
     historical_ids: [ATT-0036]
