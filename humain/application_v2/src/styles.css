@@ -21,7 +21,7 @@
 .ariane-breadcrumb-back{display:inline-flex!important;align-items:center;gap:6px;border-right:1px solid var(--border)!important;padding-right:12px!important}
 .ariane-breadcrumb-back svg{width:16px}
 .ariane-count-pill{display:inline-flex;align-items:center;justify-content:center;min-width:34px;padding:6px 10px;border-radius:999px;background:var(--blue-100);color:var(--blue-950);font-weight:700;font-size:12px}
-.ariane-programme-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(340px,1fr));gap:12px}
+.ariane-programme-grid{display:grid;grid-template-columns:minmax(0,1fr);gap:12px}
 .ariane-programme-card{overflow:hidden}
 .ariane-programme-card>header{display:flex;align-items:center;gap:12px;padding:18px}
 .ariane-programme-card>header svg{width:28px;color:var(--blue-950)}
@@ -158,7 +158,6 @@
 .ariane-programme-actions button:hover{background:var(--blue-800);color:#fff}
 
 /* Responsive safety for clickable application areas */
-.ariane-programme-grid,
 .ariane-capture-grid,
 .ariane-structure-grid{
   grid-template-columns:repeat(auto-fit,minmax(min(100%,320px),1fr));
@@ -362,3 +361,14 @@
 .ariane-new-programme .button:not(.ariane-primary-action){background:#fff;color:var(--blue-950);border-color:#fff}
 .ariane-new-programme .button:not(.ariane-primary-action):hover:not(:disabled){background:var(--blue-100)}
 .ariane-new-programme .ariane-primary-action{background:var(--blue-950)!important;border-color:var(--blue-950)!important}
+
+/* Programme list: one card per row; actions stay in normal flow. */
+.ariane-programme-browser .ariane-programme-grid{grid-template-columns:minmax(0,1fr);min-width:0;width:100%}
+.ariane-programme-browser .ariane-programme-card>header{display:flex;flex-wrap:wrap;align-items:center;gap:12px;min-width:0}
+.ariane-programme-browser .ariane-programme-card>header>svg{flex:0 0 28px}
+.ariane-programme-browser .ariane-programme-card>header>div:not(.ariane-programme-scenario-actions){flex:1 1 min(100%,360px);min-width:0;max-width:100%}
+.ariane-programme-browser .ariane-programme-card h2{white-space:normal;overflow-wrap:anywhere;word-break:normal;max-width:100%}
+.ariane-programme-browser .ariane-programme-card>header>.ariane-programme-scenario-actions{position:static;display:flex;flex:0 1 auto;flex-wrap:wrap;justify-content:flex-end;align-items:center;gap:8px;margin-left:auto;min-width:0;max-width:100%}
+.ariane-programme-browser .ariane-programme-scenario-actions>.button{position:static;flex:0 1 auto;min-width:0;max-width:100%;margin:0;white-space:normal;overflow-wrap:anywhere;text-align:center;justify-content:center;height:auto}
+.ariane-programme-browser .ariane-programme-scenario-actions>.button svg{flex-shrink:0}
+@media(max-width:767px){.ariane-programme-browser .ariane-programme-card>header>.ariane-programme-scenario-actions{flex:1 1 100%;margin-left:0;justify-content:flex-start}.ariane-programme-browser .ariane-programme-scenario-actions>.button{flex:1 1 100%;width:100%}}
