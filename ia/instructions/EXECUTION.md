@@ -1,6 +1,6 @@
 # ARIANE — Protocole d'exécution IA
 
-Version : 1.5.0
+Version : 1.5.2
 
 ## 1. Déterminer l'opération
 

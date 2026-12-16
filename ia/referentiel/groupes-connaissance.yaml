@@ -1,5 +1,5 @@
 {
-  "version": "2.0",
+  "version": "2.1",
   "purpose": "Interprétation documentaire en restitution uniquement ; ne modifie pas les règles de captation",
   "canonical_attribute_count": 278,
   "group_count": 159,
@@ -548,7 +548,8 @@
         "entreprise_ascenseur"
       ],
       "object_types": [
-        "BAT"
+        "BAT",
+        "PRG"
       ]
     },
     {
@@ -560,7 +561,8 @@
         "entreprise_charpente"
       ],
       "object_types": [
-        "BAT"
+        "BAT",
+        "PRG"
       ]
     },
     {
@@ -572,7 +574,8 @@
         "entreprise_cloisons"
       ],
       "object_types": [
-        "BAT"
+        "BAT",
+        "PRG"
       ]
     },
     {
@@ -584,7 +587,8 @@
         "entreprise_couverture"
       ],
       "object_types": [
-        "BAT"
+        "BAT",
+        "PRG"
       ]
     },
     {
@@ -596,7 +600,8 @@
         "entreprise_electricite_cfa"
       ],
       "object_types": [
-        "BAT"
+        "BAT",
+        "PRG"
       ]
     },
     {
@@ -608,7 +613,8 @@
         "entreprise_electricite_cfo"
       ],
       "object_types": [
-        "BAT"
+        "BAT",
+        "PRG"
       ]
     },
     {
@@ -620,7 +626,8 @@
         "entreprise_espaces_verts"
       ],
       "object_types": [
-        "BAT"
+        "BAT",
+        "PRG"
       ]
     },
     {
@@ -632,7 +639,8 @@
         "entreprise_etancheite"
       ],
       "object_types": [
-        "BAT"
+        "BAT",
+        "PRG"
       ]
     },
     {
@@ -644,7 +652,8 @@
         "entreprise_generale"
       ],
       "object_types": [
-        "BAT"
+        "BAT",
+        "PRG"
       ]
     },
     {
@@ -656,7 +665,8 @@
         "entreprise_go"
       ],
       "object_types": [
-        "BAT"
+        "BAT",
+        "PRG"
       ]
     },
     {
@@ -668,7 +678,8 @@
         "entreprise_menuiseries_exterieures"
       ],
       "object_types": [
-        "BAT"
+        "BAT",
+        "PRG"
       ]
     },
     {
@@ -680,7 +691,8 @@
         "entreprise_menuiseries_interieures"
       ],
       "object_types": [
-        "BAT"
+        "BAT",
+        "PRG"
       ]
     },
     {
@@ -692,7 +704,8 @@
         "entreprise_peinture"
       ],
       "object_types": [
-        "BAT"
+        "BAT",
+        "PRG"
       ]
     },
     {
@@ -704,7 +717,8 @@
         "entreprise_plomberie"
       ],
       "object_types": [
-        "BAT"
+        "BAT",
+        "PRG"
       ]
     },
     {
@@ -716,7 +730,8 @@
         "entreprise_porte_automatique"
       ],
       "object_types": [
-        "BAT"
+        "BAT",
+        "PRG"
       ]
     },
     {
@@ -728,7 +743,8 @@
         "entreprise_ravalement"
       ],
       "object_types": [
-        "BAT"
+        "BAT",
+        "PRG"
       ]
     },
     {
@@ -740,7 +756,8 @@
         "entreprise_revetement_sol_faience"
       ],
       "object_types": [
-        "BAT"
+        "BAT",
+        "PRG"
       ]
     },
     {
@@ -752,7 +769,8 @@
         "entreprise_serrurerie"
       ],
       "object_types": [
-        "BAT"
+        "BAT",
+        "PRG"
       ]
     },
     {
@@ -764,7 +782,8 @@
         "entreprise_terrassement"
       ],
       "object_types": [
-        "BAT"
+        "BAT",
+        "PRG"
       ]
     },
     {
@@ -776,7 +795,8 @@
         "entreprise_vrd"
       ],
       "object_types": [
-        "BAT"
+        "BAT",
+        "PRG"
       ]
     },
     {

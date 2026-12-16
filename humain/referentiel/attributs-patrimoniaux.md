@@ -1,6 +1,6 @@
 # ARIANE — Référentiel attributaire
 
-Protocole ARIANE : **1.5.0** (révision du catalogue attributaire : **1.3.3**).
+Protocole ARIANE : **1.5.2** (révision du catalogue attributaire : **1.3.5**).
 
 Référence normative : [`ia/referentiel/attributs/index.yaml`](../../ia/referentiel/attributs/index.yaml), qui déclare **278 attributs canoniques**.
 

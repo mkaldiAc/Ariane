@@ -2,7 +2,7 @@
 
 ARIANE est un référentiel et un protocole de captation patrimoniale standardisée assistée par IA.
 
-Version courante : **1.5.0**.
+Version courante : **1.5.2**.
 
 ## Organisation du dépôt
 

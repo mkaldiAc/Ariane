@@ -1,6 +1,6 @@
 # ARIANE — Guide des versions applicatives
 
-**État de référence : 19 novembre 2026** — protocole ARIANE **1.5.0**.
+**État de référence : 16 décembre 2026** — protocole ARIANE **1.5.2**.
 
 ## Historique et convention de versions
 
