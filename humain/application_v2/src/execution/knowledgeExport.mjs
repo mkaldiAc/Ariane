@@ -40,31 +40,18 @@ function zipStore(files){
 }
 
 export function rowsForKnowledge(analysis,attributes){
- const byId=new Map(attributes.map(a=>[a.attributeId,a]));
- const domainById=new Map(analysis.domains.map(d=>[d.domain.id,d.domain.label]));
- const used=new Set();
- const kind={SIMPLE:'Simple',COMPLEMENTAIRE:'Complémentaire',CONDITIONNEL:'Conditionnel',VARIANTES_COEXISTANTES:'Variantes coexistantes'};
- const rows=[['Domaine','ID domaine','Groupe de connaissance','ID groupe','Logique','Identifiant canonique','Libellé de l’attribut','Types patrimoniaux autorisés','Type de donnée','Unité','Règle d’interprétation']];
- const groupRows=[['Domaine','ID groupe','Groupe','Logique','Attributs','Types patrimoniaux','Documenté','Absence établie','Partiel','Inconnu','Divergences','Hors périmètre démontré','Questions dans le périmètre','Couverture (%)','Règle d’interprétation']];
+ const byId=new Map(attributes.map(a=>[a.attributeId,a])),domains=new Map(analysis.domains.map(d=>[d.domain.id,d.domain.label])),used=new Set();
+ const rows=[['Domaine','ID domaine','Groupe de connaissance','ID groupe','État du groupe','Identifiant canonique','Libellé de l’attribut','Types patrimoniaux autorisés','Type de donnée','Unité','Attribut renseigné']];
+ const groupRows=[['Domaine','ID groupe','Groupe','État','Attributs','Attributs renseignés','Types patrimoniaux']];
  for(const g of analysis.groups){
-   const group=g.group;const domain=domainById.get(group.domain);if(!domain)throw Error('Domaine inconnu : '+group.domain);
-   for(const id of group.attributes){
-     const a=byId.get(id);
-     if(!a||used.has(id))throw Error('Correspondance invalide : '+id);
-     used.add(id);
-     rows.push([domain,group.domain,group.label,group.id,kind[group.kind]||group.kind,id,a.label,a.objects.join(', '),a.dataType||'',a.unit||'',group.rule]);
-   }
-   const c=g.summary.counts;
-   groupRows.push([domain,group.id,group.label,kind[group.kind]||group.kind,group.attributes.length,group.object_types.join(', '),c.DOCUMENTE,c.ABSENCE_ETABLIE,c.PARTIEL,c.INCONNU,c.CONTRADICTOIRE,c.HORS_PERIMETRE_DEMONTRE,g.summary.denominator,g.summary.coverage===null?'':Math.round(g.summary.coverage*10)/10,group.rule]);
+  const group=g.group,domain=domains.get(group.domain),status=g.covered?'Couvert':'Non couvert';
+  if(!domain)throw Error('Domaine inconnu');
+  for(const id of group.attributes){const a=byId.get(id);if(!a||used.has(id))throw Error('Correspondance invalide : '+id);used.add(id);rows.push([domain,group.domain,group.label,group.id,status,id,a.label,a.objects.join(', '),a.dataType||'',a.unit||'',g.documented.includes(id)?'Oui':'Non']);}
+  groupRows.push([domain,group.id,group.label,status,group.attributes.length,g.documented.length,group.object_types.join(', ')]);
  }
  if(used.size!==attributes.length)throw Error('Partition attributaire incomplète');
- return [
-  {name:'Attributs',rows,widths:[30,12,39,25,24,49,47,28,24,17,75]},
-  {name:'Groupes',rows:groupRows,widths:[30,25,39,24,13,28,14,16,12,12,15,21,19,17,75]},
-  {name:'Lecture',rows:[['ARIANE — Référentiel de connaissance','Description'],['Attributs', 'Catalogue complet, une ligne par attribut canonique. Les filtres de la page ne limitent pas l’export.'],['Groupes','Une ligne par groupe. Les états agrégés portent sur CURRENT du programme consulté. Aucune valeur documentaire ni identité d’objet n’est exportée.'],['Couverture','(Documenté + Absence établie) / questions dans le périmètre ; hors périmètre démontré exclu.'],['Prudence','Un groupe non représenté dans CURRENT ne démontre pas l’absence physique. Une variante renseignée n’exclut pas les autres.'],['Source','Référentiel analytique embarqué de la V2 ; distinct des règles de captation.']],widths:[35,105]}
- ];
+ return [{name:'Attributs',rows,widths:[30,12,39,25,20,49,47,28,24,17,20]},{name:'Groupes',rows:groupRows,widths:[30,25,39,20,15,24,35]},{name:'Lecture',rows:[['ARIANE','Méthode'],['Couverture','Groupes couverts / totalité des groupes du référentiel. Un attribut recevable suffit.'],['Limite','Ne mesure pas l’exhaustivité par objet ni la validation métier.'],['Export','Catalogue complet, sans valeurs sources ni identifiants d’objets.']],widths:[35,105]}];
 }
-
 export function buildKnowledgeWorkbook(analysis,attributes){
  const sheets=rowsForKnowledge(analysis,attributes);
  const main='http://schemas.openxmlformats.org/spreadsheetml/2006/main',rel='http://schemas.openxmlformats.org/officeDocument/2006/relationships',pkg='http://schemas.openxmlformats.org/package/2006/relationships';

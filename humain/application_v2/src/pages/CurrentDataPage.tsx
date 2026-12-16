@@ -415,7 +415,7 @@ export function CurrentDataPage({programmeId:requestedProgrammeId}:{programmeId?
           <button type="button" className={tab==='reference'?'is-active':''} onClick={()=>{setTab('reference');setReferenceStatus('all');setQuery('')}}>
             <Gauge/><span><b>{attributeCoverage.coverage===null?'—':`${attributeCoverage.coverage.toFixed(1)} %`}</b><small>mobilisation du référentiel</small></span>
           </button>
-          <button type="button" className={tab==='knowledge'?'is-active':''} onClick={()=>{setTab('knowledge');setQuery('')}} title="Questions patrimoniales documentées ou absences établies, par groupe et objet">
+          <button type="button" className={tab==='knowledge'?'is-active':''} onClick={()=>{setTab('knowledge');setQuery('')}} title="Groupes couverts par au moins un attribut renseigné">
             <Gauge/><span><b>{formatKnowledgeRate(knowledge?.summary.coverage??null)}</b><small>couverture de la connaissance</small></span>
           </button>
         </div>
