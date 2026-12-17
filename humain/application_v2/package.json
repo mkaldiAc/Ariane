@@ -14,9 +14,10 @@
     "prepreview": "npm run theme:assets",
     "check:referentiel": "node scripts/check-referentiel.mjs",
     "check:types": "tsc --noEmit -p tsconfig.app.json",
-    "verify": "npm run check:referentiel && npm run check:knowledge && npm run check:knowledge-export && npm run check:types && npm run build",
+    "verify": "npm run check:referentiel && npm run check:knowledge && npm run check:knowledge-export && npm run check:structure-request && npm run check:types && npm run build",
     "check:knowledge": "node scripts/check-knowledge.mjs",
-    "check:knowledge-export": "node scripts/check-knowledge-export.mjs"
+    "check:knowledge-export": "node scripts/check-knowledge-export.mjs",
+    "check:structure-request": "node scripts/check-structure-request.mjs"
   },
   "dependencies": {
     "@azure/msal-browser": "^4.20.0",

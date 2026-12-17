@@ -15,8 +15,8 @@
   "application_reference_format": "1.0",
   "source_normative_blob_shas": {
     "ia/README.md": "bb38da0a3b2aa61bd1881368735368d2c99bb608",
-    "ia/contracts/capture-storage.yaml": "af806cfe2c33df0605492093c9cf6e8d851d29fa",
-    "ia/instructions/EXECUTION.md": "4a8e72e1213fffea8d80d7123c1c86d4f2a4342d",
+    "ia/contracts/capture-storage.yaml": "18317e6c3d65cd5cdc58c92d64f8a18313d092a8",
+    "ia/instructions/EXECUTION.md": "cdfe95250499c2592eb29da91f5b6033f0517e71",
     "ia/manifest.yaml": "f6bd49e7a3877388d9a9af4bc513321288bca543",
     "ia/referentiel/attributs/a_f.yaml": "cb990b1d1b624f3e37c6f0e2d4729276352a422d",
     "ia/referentiel/attributs/g_m.yaml": "8b9b40b7ec56c9824bc37b1231216cac9f544e7a",
@@ -33,8 +33,8 @@
     "ia/regles/04-tracabilite-et-sources.md": "3670a3ecfe4416dc0a5186ce7db31f32918c49c6",
     "ia/regles/05-score-confiance.md": "36c3158fd034b0b2cbee93ecbeeeb4bc7038c202",
     "ia/regles/06-preservation-observations.md": "5b9835f942ee49fd6530bdc4c653891b3172a7fc",
-    "ia/regles/07-finalisation-structure-validee.md": "80258010420b13443845080cd3cd26b4dfcf36b4",
-    "ia/regles/08-capture-current.md": "ea3ce7c5244ff6b15b0b9963933317dd77358c4b",
+    "ia/regles/07-finalisation-structure-validee.md": "66fb27de1a857dc097de905060873529dc050c6a",
+    "ia/regles/08-capture-current.md": "c151cdae943e4e5bbdf6c6ac531c849119cf1c02",
     "ia/schemas/anomalie.schema.json": "0792df1e13ce947a13251f344a0acc8d306e7699",
     "ia/schemas/capture-metadata.schema.json": "ec21605543c4b59a6987ce1f4bcc76276497c394",
     "ia/schemas/current-structure-proposals.schema.json": "e8f19fc78f69a232ef7670fb6fdacb5dacfb7cfd",
@@ -44,6 +44,6 @@
     "ia/schemas/proposition-structure.schema.json": "4ecb937ab124feefd0270e3caace6a85f23b0018",
     "ia/schemas/relation.schema.json": "698cf8c8fe3f9323504adafdb58fed4cb7d3126d",
     "ia/schemas/source.schema.json": "d9ad9ba10aadbb69a770aebe99aa077f7d3845aa",
-    "ia/schemas/structure-finalization-request.schema.json": "4e314b16961b17d7ea2f21ab63ccd95e8ecf65f0"
+    "ia/schemas/structure-finalization-request.schema.json": "20368109bbfb8f6b27f93d98816024df47e2549e"
   }
 }

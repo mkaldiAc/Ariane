@@ -194,3 +194,5 @@ En `CAPTATION_INCREMENTALE`, émettre `propositions_structure.json` si les docum
 ## Suivi des propositions
 
 Le scénario ARBITRER_PROPOSITIONS est distinct d'une captation ou d'une validation de structure. Ses préconditions, transitions, périmètre d'écriture et résultats sont définis par le schéma `schemas/proposal-arbitration-request.schema.json`, le contrat de stockage et la règle 08. Une demande incomplète, non approuvée ou incompatible avec les statuts actuels ne produit aucune écriture. L'action ne change pas la structure validée. Les propositions effectivement traitées par VALIDER_STRUCTURE sont suivies selon la règle 08.
+
+Le protocole de publication Git et de reprise de la règle 07 s'applique à toute validation de structure, y compris PROPOSEE vers STR-001. Une réponse réseau incertaine impose une vérification avant toute nouvelle écriture.

@@ -45,7 +45,7 @@ Initialise programmes/<PROGRAMME_ID>/current/ avec la structure et les données 
 Crée la trace de validation prévue par le contrat de stockage.
 Mets à jour index.json et catalog.json si nécessaire.
 Ne modifie aucune CAPTURE historique.
-Committe les écritures et retourne le commit Git.`,
+La publication et la reprise relèvent du protocole de la règle 07 et du contrat de stockage. Le résultat attendu est le commit vérifié.`,
 
 incremental:`MODE: CAPTATION_INCREMENTALE
 programme_id: <PROGRAMME_ID>
@@ -67,18 +67,7 @@ Consolide les nouvelles propositions dans current/propositions_structure.json av
 Mets à jour CURRENT uniquement avec les données autorisées, puis les index techniques.
 Committe les écritures et retourne un bilan ainsi que le commit Git.`,
 
-validateCandidate:`action: VALIDER_STRUCTURE
-human_approval: true
-programme_id: <PROGRAMME_ID>
-source_structure_version: <STR_COURANTE>
-target_structure_version: <STR_CIBLE>
-approved_candidate_object_ids:
-  - <OBJECT_ID_CANDIDAT>
-requested_changes:
-  - "<CORRECTION_EXPLICITEMENT_VALIDEE_PAR_L_HUMAIN>"
-changes: []
-
-Exécute strictement cette décision humaine.
+validateCandidate:`Exécute strictement cette décision humaine.
 Contrôle chaque opération approuvée par l'humain dans changes, sans en inventer, ajouter ou omettre.
 Vérifie chaque parent autorisé, l'absence de cycle, la priorité physique des CIR et la validité de la structure cible complète.
 Un retrait est une sortie de CURRENT, pas un effacement des CAPTURE ou des anciennes STR ; une réintégration conserve l'object_id historique et récupère les observations et relations éligibles depuis toutes les CAPTURE.
@@ -87,7 +76,7 @@ Crée la nouvelle STR sans modifier les CAPTURE.
 Promeus vers CURRENT uniquement les observations et relations déjà captées qui deviennent rattachables, sans recapture ni changement d'identifiant.
 Mets à jour dans CURRENT l'état des anomalies concernées.
 Marque TRAITEE uniquement les propositions explicitement référencées par les changements réellement appliqués, après contrôle de leur provenance et de leur état A_TRAITER. Préserve toutes les autres décisions et les historiques. Si une proposition historique est référencée, vérifie son anomalie source avant de la matérialiser.
-Archive la nouvelle STR, crée la trace de validation, mets à jour les index et committe les écritures.`,
+La publication et la reprise relèvent du protocole de la règle 07 et du contrat de stockage. Le résultat attendu est le commit vérifié ou le blocage.`,
 
 arbitrateProposals:`L'action ARBITRER_PROPOSITIONS est définie par le référentiel normatif sur main : schéma de demande, règle 08 et contrat de stockage. Elle porte uniquement sur les identifiants de propositions explicitement arbitrés par l'humain. La vérification inclut les CAPTURE sources, la provenance des propositions historiques LEGACY, les statuts attendus et les transitions autorisées. Le résultat attendu est le suivi horodaté dans current/propositions_structure.json ; aucune autre donnée ni version de structure n'est modifiée. Le bilan identifie les décisions persistées et le commit. Tout conflit ou impossibilité de contrôle bloque le lot.`,
 

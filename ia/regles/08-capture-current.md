@@ -131,3 +131,5 @@ ARBITRER_PROPOSITIONS accepte exclusivement les transitions A_TRAITER vers ECART
 VALIDER_STRUCTURE reste le seul mécanisme d'évolution de structure. Une proposition A_TRAITER explicitement liée à une opération validée et effectivement appliquée devient TRAITEE dans le même commit ; une proposition ECARTEE doit être réouverte avant d'être utilisée. Aucune autre proposition n'est automatiquement clôturée. Les décisions humaines existantes sont conservées.
 
 L'application est en lecture seule : copier un prompt ne constitue pas un enregistrement. La persistance est confirmée par la réussite du scénario explicitement demandé, puis la relecture du suivi CURRENT.
+
+L'atomicité et la reprise de VALIDER_STRUCTURE relèvent du protocole de publication Git de la règle 07 ; aucune mise à jour isolée de CURRENT n'est autorisée.

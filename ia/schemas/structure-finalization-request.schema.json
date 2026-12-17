@@ -22,11 +22,13 @@
     },
     "source_structure_version": {
       "type": "string",
-      "minLength": 1
+      "minLength": 1,
+      "pattern": "^(PROPOSEE|STR-[0-9]{3,})$"
     },
     "target_structure_version": {
       "type": "string",
-      "minLength": 1
+      "minLength": 1,
+      "pattern": "^STR-[0-9]{3,}$"
     },
     "approved_candidate_object_ids": {
       "type": "array",
@@ -83,7 +85,8 @@
           "source_proposal_ids": {
             "type": "array",
             "items": {
-              "type": "string"
+              "type": "string",
+              "minLength": 1
             },
             "uniqueItems": true
           }
@@ -101,7 +104,13 @@
               "required": [
                 "to_parent_object_id",
                 "justification"
-              ]
+              ],
+              "properties": {
+                "to_parent_object_id": {
+                  "type": "string",
+                  "minLength": 1
+                }
+              }
             }
           },
           {
@@ -115,7 +124,33 @@
             "then": {
               "required": [
                 "to_parent_object_id"
-              ]
+              ],
+              "properties": {
+                "to_parent_object_id": {
+                  "type": "string",
+                  "minLength": 1
+                }
+              }
+            }
+          },
+          {
+            "if": {
+              "properties": {
+                "operation": {
+                  "const": "AJOUT"
+                }
+              }
+            },
+            "then": {
+              "required": [
+                "to_parent_object_id"
+              ],
+              "properties": {
+                "to_parent_object_id": {
+                  "type": "string",
+                  "minLength": 1
+                }
+              }
             }
           }
         ],

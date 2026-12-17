@@ -1,3 +1,4 @@
+import {buildStructureRequest} from './structureRequest.mjs';
 import type {StructureChange} from './structureRules';
 import {prompts} from '../content/prompts';
 import {validateProposalDecisions} from './proposalTracking';
@@ -65,8 +66,6 @@ export const buildIncrementalPrompt=({
 );
 
 
-const yamlString=(value:string)=>JSON.stringify(value);
-
 export const buildStructureValidationPrompt=({
   programmeId,
   sourceStructureVersion,
@@ -82,30 +81,8 @@ export const buildStructureValidationPrompt=({
   requestedChanges:string[];
   changes?:StructureChange[];
 })=>{
-  const approvedCandidatesBlock=approvedCandidateObjectIds.length
-    ?`approved_candidate_object_ids:\n${approvedCandidateObjectIds.map(id=>`  - ${id}`).join('\n')}`
-    :'approved_candidate_object_ids: []';
-  const requestedChangesBlock=requestedChanges.length
-    ?`requested_changes:\n${requestedChanges.map(change=>`  - ${yamlString(change)}`).join('\n')}`
-    :'requested_changes: []';
-
-  const changesBlock=changes.length
-    ?`changes:\n${changes.map(change=>`  - operation: ${change.operation}\n    object_id: ${yamlString(change.object_id)}${change.from_parent_object_id!==undefined?`\n    from_parent_object_id: ${yamlString(change.from_parent_object_id||'')}`:''}${change.to_parent_object_id!==undefined?`\n    to_parent_object_id: ${yamlString(change.to_parent_object_id||'')}`:''}${change.justification?`\n    justification: ${yamlString(change.justification)}`:''}${change.source_proposal_ids?.length?`\n    source_proposal_ids: [${change.source_proposal_ids.map(yamlString).join(', ')}]`:''}`).join('\n')}`
-    :'changes: []';
-
-  const scenario=prompts.validateCandidate
-    .replaceAll('<PROGRAMME_ID>',programmeId)
-    .replaceAll('<STR_COURANTE>',sourceStructureVersion)
-    .replaceAll('<STR_CIBLE>',targetStructureVersion)
-    .replace(
-      /approved_candidate_object_ids:\n\s*- <OBJECT_ID_CANDIDAT>/,
-      approvedCandidatesBlock
-    )
-    .replace(
-      /requested_changes:\n\s*- "<CORRECTION_EXPLICITEMENT_VALIDEE_PAR_L_HUMAIN>"/,
-      requestedChangesBlock
-    ).replace('changes: []',changesBlock);
-
+  const request=buildStructureRequest({programmeId,sourceStructureVersion,targetStructureVersion,approvedCandidateObjectIds,requestedChanges,changes});
+  const scenario=JSON.stringify(request,null,2)+'\n\n'+prompts.validateCandidate;
   return buildStandaloneScenario(
     'VALIDER_STRUCTURE',
     scenario,

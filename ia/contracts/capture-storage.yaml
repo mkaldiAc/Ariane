@@ -122,14 +122,15 @@ write_sequence:
     - "Mettre à jour l'index du programme et catalog.json."
     - "Committer les écritures."
   validate_structure:
-    - "Créer une nouvelle archive structures/{structure_version}/structure.json."
+    - "Préconditions et reprise : protocole de la règle 07."
+    - "Préparation de la nouvelle archive structures/{structure_version}/structure.json hors branche publiée."
     - "Contrôler toutes les opérations humaines structurées contre le référentiel et préparer atomiquement la nouvelle STR et CURRENT."
     - "Retirer de CURRENT les données devenues non rattachables ; restaurer depuis toutes les CAPTURE les données des objets réintégrés."
     - "Mettre à jour CURRENT conformément à VALIDER_STRUCTURE."
     - "Marquer TRAITEE uniquement les propositions explicitement référencées par les opérations validées et effectivement appliquées."
     - "Créer une trace dans validations/ sans modifier les CAPTURE."
     - "Mettre à jour l'index du programme et catalog.json."
-    - "Committer les écritures."
+    - "Publication unique avec parent attendu et mise à jour non forcée ; vérification selon la règle 07."
 
   arbitrate_proposals:
     - "Précondition : demande ARBITRER_PROPOSITIONS conforme au schéma et approuvée explicitement par un humain."

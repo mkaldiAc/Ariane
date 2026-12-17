@@ -115,14 +115,14 @@ Le déclencheur `VALIDER_STRUCTURE` peut inclure `changes`, tableau d'opération
 
 - `AJOUT` : intégrer un candidat existant dans les CAPTURE ; aucun candidat ne doit être créé par l'exécutant.
 - `RETRAIT` : retirer un `object_id` explicitement identifié de la nouvelle STR, sans détruire son historique.
-- `MODIFIER_PARENT` : modifier `parent_object_id` pour un objet actif ou ajouté, sans changer son identité ; la justification physique du nouveau parent doit être fournie.
+- `MODIFIER_PARENT` : modifier `parent_object_id` pour un objet actif, sans changer son identité ; la justification physique du nouveau parent doit être fournie.
 - `REINTEGRATION` : restaurer avec son `object_id` d'origine un objet appartenant à une STR archivée et absent de CURRENT.
 
 Chaque opération est contrôlée contre `ia/schemas/structure-finalization-request.schema.json` et `ia/referentiel/objets-patrimoniaux.yaml`. Une proposition issue d'une CAPTURE, un clic préparatoire ou une anomalie n'est jamais une validation humaine.
 
 ### Préconditions cumulatives
 
-1. Les champs `action`, `human_approval: true`, `programme_id`, `source_structure_version` et `target_structure_version` sont présents **dans le message courant de l'humain** ; la version source correspond exactement à CURRENT.
+1. Les champs `action`, `human_approval: true`, `programme_id`, `source_structure_version` et `target_structure_version` sont présents **dans le message courant de l'humain** ; la version source correspond exactement à CURRENT pour une nouvelle transaction ; la reconnaissance en lecture seule d'une transaction déjà publiée précède ce contrôle.
 2. Les objets ajoutés existent dans les CAPTURE candidats ; les objets réintégrés existent dans une STR archivée ; les retraits visent des objets actifs et précisément sélectionnés ; aucun doublon d'identité.
 3. Aucune racine PRG ne peut être supprimée ni réattribuée. La structure cible contient une unique racine, aucun cycle, parent absent ou sous-arbre orphelin.
 4. Chaque type de parent appartient à `allowed_parents`. La règle de priorité du parent physique le plus précis, notamment la CIR directement desservante, reste obligatoire et doit être étayée par les sources ou l'arbitrage physique humain.
@@ -137,3 +137,13 @@ Après validation, reconstruire les données structurellement rattachables de CU
 ## Suivi des propositions traitées
 
 Le statut TRAITEE est réservé aux propositions A_TRAITER explicitement référencées dans source_proposal_ids par une opération approuvée et réellement appliquée. La provenance et la correspondance avec l'opération sont contrôlées avant publication. Le suivi et sa trace sont mis à jour dans le même commit ; les autres décisions restent intactes. Le mécanisme de suivi ne permet aucune modification autonome de structure.
+
+## Publication Git et reprise de VALIDER_STRUCTURE
+
+Ce protocole concerne exclusivement une décision humaine explicite ; il ne constitue pas une autorisation autonome.
+
+- Instantané : les SHA normatif et données sont figés au début. Toutes les lectures utilisent ces SHA. La demande respecte le schéma, la succession PROPOSEE vers STR-001 ou STR-n vers STR-(n+1), l'unicité des opérations par objet et des références de propositions. Si changes est fourni, les candidats historiques listés correspondent à des AJOUT. Les contradictions sont bloquantes.
+- Identité : transaction_id est le SHA-256 du JSON canonique RFC 8785 de la demande humaine complète (sans champs calculés). La trace validations/STR-xxx.json contient cette empreinte, la demande canonique et les SHA sources. La recherche de la trace et de l'archive cible précède le contrôle de CURRENT source. Une transaction identique déjà publiée est reconnue en vérifiant le commit historique et ses sorties à ce SHA, sans écriture, même si CURRENT a évolué. Pour une ancienne trace sans empreinte, la reconnaissance exige une demande et des sorties vérifiables sans ambiguïté. Une cible différente, incomplète ou invérifiable est un conflit.
+- Préparation : toutes les sorties sont préparées hors branche publiée. Les contrôles portent sur la structure cible, la projection exhaustive des CAPTURE éligibles, les valeurs, provenances, relations, sources, anomalies, propositions et index. Seules les identités de contenu identique sont dédupliquées ; les collisions divergentes sont bloquantes. Les fichiers historiques restent immuables.
+- Publication : un arbre Git basé sur le commit données lu, un commit unique ayant ce parent, et une mise à jour non forcée de main avec précondition de SHA attendu (ou push fast-forward équivalent garantissant le même parent). L'indisponibilité de ce mécanisme interdit la publication fichier par fichier. Un changement concurrent impose la vérification d'une éventuelle réussite antérieure, sinon un conflit sans force ni rebase automatique.
+- Vérification et reprise : après succès ou réponse incertaine, le commit doit être accessible depuis main et les sorties vérifiées à ce SHA. Une réussite confirmée donne le SHA et le bilan. Si non publié et source inchangée, le commit préparé peut être réutilisé s'il est vérifiable ; sinon la reconstruction utilise le même instantané et la même demande explicitement confirmée par l'humain. Un état invérifiable donne un résultat indéterminé sans nouvelle écriture. Une préparation ou un timeout ne vaut jamais succès.

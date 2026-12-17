@@ -1,0 +1,12 @@
+import assert from 'node:assert/strict';
+import {buildStructureRequest} from '../src/execution/structureRequest.mjs';
+const base={programmeId:'TEST',sourceStructureVersion:'STR-001',targetStructureVersion:'STR-002',changes:[{operation:'AJOUT',object_id:'A',to_parent_object_id:'P',from_parent_object_id:null}],approvedCandidateObjectIds:['A']};
+const req=JSON.parse(JSON.stringify(buildStructureRequest(base)));
+assert.deepEqual(req.requested_changes,[]);
+assert.deepEqual(req.changes,base.changes);
+assert.equal(req.changes[0].from_parent_object_id,null);
+assert.throws(()=>buildStructureRequest({...base,targetStructureVersion:'STR-003'}));
+assert.throws(()=>buildStructureRequest({...base,changes:[...base.changes,...base.changes]}));
+assert.throws(()=>buildStructureRequest({...base,changes:[{operation:'AJOUT',object_id:'A'}]}));
+assert.throws(()=>buildStructureRequest({...base,approvedCandidateObjectIds:['B']}));
+assert.equal(buildStructureRequest({programmeId:'TEST',sourceStructureVersion:'PROPOSEE',targetStructureVersion:'STR-001'}).target_structure_version,'STR-001');
